@@ -1,366 +1,154 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>홈페이지 관리 | 엔터교회</title>
-<link rel="icon" href="/images/enterchurch-symbol.png">
+<title>엔터교회 | ENTERCHURCH</title>
+<meta name="description" content="엔터테인먼트로 영혼을 구원하여 제자 삼는 교회">
+<link rel="icon" href="images/enterchurch-symbol.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="/style.css">
-<style>
-  body{background:#f7fbfd}
-  .adminBar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:14px;height:66px;padding:0 3vw;background:#0d2330;color:#fff}
-  .adminBar img{height:34px}
-  .adminBar .ttl{font-weight:800;font-size:15px;margin-right:auto}
-  .adminBar .ttl small{display:block;font-weight:500;font-size:11px;opacity:.6}
-  .aBtn{border:1px solid #ffffff4d;background:transparent;color:#fff;border-radius:999px;padding:9px 16px;font:700 13px Pretendard,sans-serif;cursor:pointer;white-space:nowrap}
-  .aBtn.save{background:var(--blue);border-color:var(--blue)}
-  .aBtn.save[disabled]{opacity:.45;cursor:default}
-  .aBtn.dirty{box-shadow:0 0 0 3px #7de1ff66}
-  .tabs{display:flex;gap:6px;justify-content:center;padding:22px 3vw 0}
-  .tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 20px;font:700 14px Pretendard,sans-serif;color:var(--ink);cursor:pointer}
-  .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .pane{display:none}.pane.on{display:block}
-  .wrapA{max-width:1240px;margin:0 auto;padding:40px 3vw 120px}
-  .guide{background:#e7f7fc;border-radius:14px;padding:14px 18px;color:#07344a;font-size:14px;line-height:1.7;margin-bottom:36px}
-  .guide b{color:var(--deep)}
-  [contenteditable]{outline:none;border-radius:6px;transition:background .15s,box-shadow .15s;cursor:text}
-  [contenteditable]:hover{background:#00aeef12;box-shadow:0 0 0 4px #00aeef12}
-  [contenteditable]:focus{background:#00aeef1a;box-shadow:0 0 0 4px #00aeef33}
-  [contenteditable]:empty::before{content:attr(data-ph);color:#9aabb5}
-  .editCard{position:relative}
-  .cardTools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
-  .tBtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font:700 12px Pretendard,sans-serif;color:var(--ink);cursor:pointer}
-  .tBtn:hover{border-color:var(--blue);color:var(--deep)}
-  .tBtn.del{color:#c0392b}
-  .tBtn.del:hover{border-color:#c0392b}
-  .homeChk{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--deep);margin-left:auto}
-  .addCard{display:flex;align-items:center;justify-content:center;min-height:200px;border:2px dashed #00aeef66;border-radius:18px;color:var(--deep);font-weight:800;cursor:pointer;background:#ffffff80}
-  .addCard:hover{background:#e7f7fc}
-  .imgSlot{position:relative;cursor:pointer}
-  .imgSlot .over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0d233099;color:#fff;font-weight:800;font-size:14px;opacity:0;transition:opacity .2s;border-radius:inherit}
-  .imgSlot:hover .over{opacity:1}
-  .noImg{display:none;align-items:center;justify-content:center;aspect-ratio:16/10;border:2px dashed #00aeef55;border-radius:12px;color:var(--deep);font-size:13px;font-weight:700;margin:-8px -8px 22px;cursor:pointer;background:#f3fbfe}
-  .bulletinEdit a{cursor:pointer}
-  .dateRow{display:flex;align-items:center;gap:10px;margin:0 0 22px;color:var(--muted)}
-  .dateRow span[contenteditable]{color:var(--ink);font-weight:700;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
-  .photoGroup{margin-bottom:54px}
-  .photoGroup h3{font-size:26px;letter-spacing:-.03em;margin-bottom:18px}
-  .photoGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-  .photoItem{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-  .photoItem .imgSlot{aspect-ratio:4/3;background:#e3f4fa}
-  .photoItem .imgSlot img{width:100%;height:100%;object-fit:cover;display:block}
-  .photoItem p{padding:12px 14px 14px;font-size:13px;line-height:1.5}
-  .photoItem p b{display:block;font-size:14px}
-  .photoItem p span{color:var(--muted);font-size:12px}
-  .changed{box-shadow:0 0 0 3px var(--blue)}
-  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#0d2330;color:#fff;padding:14px 22px;border-radius:14px;font-size:14px;z-index:90;max-width:90vw;box-shadow:0 20px 50px #0004;display:none;line-height:1.6}
-  .toast.on{display:block}
-  .busy{position:fixed;inset:0;background:#f7fbfdcc;z-index:80;display:none;align-items:center;justify-content:center;font-weight:800;color:var(--deep)}
-  .busy.on{display:flex}
-  .addCard{min-height:64px;grid-column:1/-1}
-  .picRow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-  .picTh{position:relative;width:96px;height:72px;border-radius:10px;overflow:hidden;background:#e3f4fa;border:1px solid var(--line)}
-  .picTh img{width:100%;height:100%;object-fit:cover;display:block}
-  .picTh .x{position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:50%;border:0;background:#0d2330cc;color:#fff;font-size:13px;line-height:22px;cursor:pointer;padding:0}
-  .picTh .mv{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;background:linear-gradient(#0000,#0d2330aa)}
-  .picTh .mv button{border:0;background:none;color:#fff;font-size:13px;cursor:pointer;padding:2px 7px}
-  .picTh .first{position:absolute;left:4px;top:4px;background:var(--blue);color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px}
-  .picAdd{width:96px;height:72px;border-radius:10px;border:2px dashed #00aeef66;background:#f3fbfe;color:var(--deep);font:800 12px Pretendard,sans-serif;cursor:pointer}
-  .picAdd:hover{background:#e7f7fc}
-  .minGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
-  .minCard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
-  .minCard .cover{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#e3f4fa;margin-bottom:14px}
-  .minCard .cover img{width:100%;height:100%;object-fit:cover;display:block}
-  .minCard .cover figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;color:#fff;font-weight:700;background:linear-gradient(#00141e00,#00141ed1)}
-  .minCard b[contenteditable]{display:block;font-size:20px;letter-spacing:-.03em;margin-bottom:12px;padding:2px 4px}
-  @media (max-width:700px){.adminBar .ttl small{display:none}.aBtn{padding:8px 12px}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="adminBar">
-  <img src="/images/enterchurch-logo-white.png" alt="엔터교회">
-  <div class="ttl">홈페이지 관리<small id="who">보면서 바로 고치고, 다 되면 ‘게시’를 누르세요</small></div>
-  <a class="aBtn" href="/" target="_blank">홈페이지 보기</a>
-  <button class="aBtn" id="loginBtn" type="button">로그인</button>
-  <button class="aBtn save" id="saveBtn" type="button" disabled>게시</button>
-</div>
 
-<div class="tabs">
-  <button type="button" class="on" data-tab="news">주보 · 교회소식</button>
-  <button type="button" data-tab="ministry">엔터사역 현장</button>
-  <button type="button" data-tab="photos">사진 관리</button>
-</div>
+<header class="siteHeader homeHeader" id="siteHeader">
+  <a href="index.html" class="brand" aria-label="엔터교회 홈">
+    <img src="images/enterchurch-logo-color.png" alt="엔터교회" class="logoColor">
+    <img src="images/enterchurch-logo-white.png" alt="엔터교회" class="logoWhite">
+  </a>
+  <nav class="desktopNav" aria-label="주요 메뉴">
+    <a href="/about">교회소개</a>
+    <a href="/sermon">말씀</a>
+    <a href="/homechurch">가정교회</a>
+    <a href="/mokjang">목장공동체</a>
+    <a href="/news">교회소식</a>
+    <a href="/ministry">엔터사역</a>
+    <a href="/location">오시는 길</a>
+  </nav>
+  <div class="headerWrap"><a href="/news" class="headerAction">이번 주 주보</a></div>
+  <button class="menuToggle" id="menuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
+</header>
+<nav class="mobileNav" id="mobileNav" aria-label="모바일 메뉴">
+  <a href="/about">교회소개</a>
+  <a href="/sermon">말씀</a>
+  <a href="/homechurch">가정교회</a>
+  <a href="/mokjang">목장공동체</a>
+  <a href="/news">교회소식</a>
+  <a href="/ministry">엔터사역</a>
+  <a href="/location">오시는 길</a>
+</nav>
 
-<div class="pane on" id="pane-news">
-  <div class="wrapA">
-    <div class="guide"><b>사용법</b> · 글자를 눌러 바로 고치세요. 사진을 누르면 바꿀 수 있어요. 다 고쳤으면 위의 <b>‘게시’</b>를 누르세요. 1~2분 뒤 홈페이지에 반영됩니다.</div>
-
-    <p class="sectionKicker">WEEKLY BULLETIN</p>
-    <h2 style="font-size:clamp(34px,4vw,52px);letter-spacing:-.05em;margin-bottom:12px">이번 주 주보</h2>
-    <div class="dateRow">주보 날짜 <span contenteditable="true" id="bDate" data-ph="예: 2026년 12월 27일"></span></div>
-    <div class="bulletin bulletinEdit">
-      <a class="imgSlot" id="bFront"><img alt="주보 앞면"><span class="over">앞면 사진 바꾸기</span></a>
-      <a class="imgSlot" id="bBack"><img alt="주보 뒷면"><span class="over">뒷면 사진 바꾸기</span></a>
+<main>
+  <section class="homeHero">
+    <img data-slot="index_01" class="fill" src="images/photo01.jpg" alt="엔터교회 공동체">
+    <div class="homeHeroShade"></div>
+    <div class="homeHeroCopy">
+      <p class="heroEyebrow">ENTER THROUGH THE NARROW GATE · MATTHEW 7:13</p>
+      <h1>삶이 예배가 되고,<br>사람이 살아나는 공동체.</h1>
+      <span>음악과 문화 사역으로 마음의 문을 열고, 복음으로 영혼을 세우는 엔터교회입니다.</span>
+      <div class="heroVisitInfo" aria-label="예배 및 위치 안내">
+        <div><small>주일예배</small><b>오전 11시</b></div>
+        <div><small>예배 장소</small><b>신촌역 인근 · 신촌아리움 지층</b></div>
+      </div>
+      <div class="heroActions">
+        <a href="/about" class="primaryButton">엔터교회 소개</a>
+        <a href="/sermon" class="ghostButton">말씀 보기</a>
+        <a href="/location" class="ghostButton">처음 방문 안내</a>
+      </div>
     </div>
+    <div class="heroScroll">SCROLL <span></span></div>
+  </section>
 
-    <div class="sectionHead" style="margin-top:90px;margin-bottom:30px">
-      <div><p class="sectionKicker">WEEKLY NEWS</p><h2 style="font-size:clamp(34px,4vw,52px)">이번 주 교회소식</h2></div>
-      <p style="color:var(--muted);font-size:13px">‘메인’에 체크한 소식(최대 3개)이 메인 화면에 나옵니다.</p>
+  <section class="introSection">
+    <div class="introInner">
+      <p class="sectionKicker">WELCOME TO ENTERCHURCH</p>
+      <div class="introStatement">
+        <h2>복음은 변하지 않지만,<br>복음을 전하는 방식은 새로워질 수 있습니다.</h2>
+        <div class="introDescription">
+          <span>OUR VISION</span>
+          <p>엔터교회는 예배와 말씀, 목장 공동체와 문화 사역을 통해 한 사람의 삶이 복음 안에서 새로워지는 길을 함께 걷습니다.</p>
+        </div>
+      </div>
     </div>
-    <div class="postList" id="posts"></div>
-  </div>
-</div>
+  </section>
 
-<div class="pane" id="pane-ministry">
-  <div class="wrapA">
-    <div class="guide"><b>사용법</b> · 행사 하나에 사진을 여러 장 넣을 수 있어요. 첫 번째 사진이 대표 사진으로 보이고, 홈페이지에서 누르면 모든 사진을 넘겨 볼 수 있어요. 다 되면 위의 <b>‘게시’</b>를 누르세요.</div>
-    <p class="sectionKicker">GALLERY</p>
-    <h2 style="font-size:clamp(34px,4vw,52px);letter-spacing:-.05em;margin-bottom:30px">엔터사역 현장</h2>
-    <div class="minGrid" id="minItems"></div>
-  </div>
-</div>
+  <section class="menuSection">
+    <div class="menuHeading">
+      <div><p>EXPLORE ENTERCHURCH</p><h2>엔터교회를 만나보세요.</h2></div>
+      <span>각 대표 이미지를 누르면 해당 페이지로 이동합니다.</span>
+    </div>
+    <div class="menuGrid">
+      <a href="/about" class="menuTile wide"><img data-slot="index_02" class="fill" src="images/photo02.jpg" alt="교회소개" loading="lazy"><span class="tileShade"></span><span class="tileCopy"><small>ABOUT</small><b>교회소개</b><em>이름과 비전, 역사와 섬김이</em></span><i>↗</i></a>
+      <a href="/sermon" class="menuTile"><img data-slot="index_03" class="fill" src="images/photo19.jpg" alt="말씀" loading="lazy" style="object-position:right center"><span class="tileShade"></span><span class="tileCopy"><small>MESSAGE</small><b>말씀</b><em>주일말씀과 유튜브 예배</em></span><i>↗</i></a>
+      <a href="/homechurch" class="menuTile"><img data-slot="index_04" class="fill" src="images/photo04.jpg" alt="가정교회" loading="lazy"><span class="tileShade"></span><span class="tileCopy"><small>HOUSE CHURCH</small><b>가정교회</b><em>함께 먹고 삶을 나누는 믿음의 가족</em></span><i>↗</i></a>
+      <a href="/mokjang" class="menuTile"><img data-slot="index_05" class="fill" src="images/photo08.jpg" alt="목장공동체" loading="lazy" style="object-position:center 40%"><span class="tileShade"></span><span class="tileCopy"><small>COMMUNITY</small><b>목장공동체</b><em>선교지를 품고 서로를 세우는 공동체</em></span><i>↗</i></a>
+      <a href="/news" class="menuTile"><img data-slot="index_06" class="fill" src="images/photo05.jpg" alt="교회소식" loading="lazy"><span class="tileShade"></span><span class="tileCopy"><small>NEWS</small><b>교회소식</b><em>주보와 공동체의 최근 이야기</em></span><i>↗</i></a>
+      <a href="/ministry" class="menuTile wide"><img data-slot="index_07" class="fill" src="images/photo06.jpg" alt="엔터사역" loading="lazy"><span class="tileShade"></span><span class="tileCopy"><small>ENTER MINISTRY</small><b>엔터사역</b><em>음악과 문화로 전하는 복음</em></span><i>↗</i></a>
+      <a href="/location" class="menuTile"><img data-slot="index_08" class="fill" src="images/photo17.jpg" alt="오시는 길" loading="lazy"><span class="tileShade"></span><span class="tileCopy"><small>VISIT US</small><b>오시는 길</b><em>신촌역 인근 신촌아리움 지층</em></span><i>↗</i></a>
+    </div>
+  </section>
 
-<div class="pane" id="pane-photos">
-  <div class="wrapA">
-    <div class="guide"><b>사용법</b> · 바꿀 사진을 누르고 새 사진을 고르세요. 바뀐 사진은 파란 테두리로 표시됩니다. 다 되면 위의 <b>‘게시’</b>를 누르세요.</div>
-    <div id="photoGroups"></div>
-  </div>
-</div>
+  <section class="homeFeature dark">
+    <div class="homeFeatureImage"><img data-slot="index_09" class="fill" src="images/photo19.jpg" alt="엔터교회 말씀" loading="lazy"></div>
+    <div class="homeFeatureCopy">
+      <p class="sectionKicker lightKicker">LATEST MESSAGE</p>
+      <h2><span>말씀으로 오늘을 살고,</span><span>복음으로 내일을 세웁니다.</span></h2>
+      <p>매주 선포되는 말씀과 예배 영상을 통해 어디서든 엔터교회와 함께 예배할 수 있습니다.</p>
+      <a href="/sermon" class="outlineButton">최신 말씀 보기 ↗</a>
+    </div>
+  </section>
 
-<input type="file" id="filePick" accept="image/*" multiple hidden>
-<div class="toast" id="toast"></div>
-<div class="busy" id="busy">저장하는 중…</div>
+  <section class="weeklyNewsSection section light">
+    <div class="inner">
+      <div class="sectionHead">
+        <div><p class="sectionKicker">WEEKLY NEWS</p><h2>이번 주 교회소식</h2></div>
+        <a href="/news" class="textLink">주보와 소식 전체 보기 ↗</a>
+      </div>
+      <div class="homeNoticeGrid" id="homeNews">
+        <a href="/news" class="homeNoticeCard"><small>2026.12.25일</small><b>성탄절 예배 및 세례식과 우리의 파티</b><p>25일 금요일 오전 10시 30분에 성탄예배를 드립니다. 이날 세례식도 있어서 정말 성탄의 큰 기쁨이 될 것 같습니다. 2부 특별순서로는 장년과 청년의 연극이 준비되어 있고, 목사님의 특송도 있을 예정입니다. 성탄절에 함께 할 VIP도 초대해 보십시다.</p><i>↗</i></a>
+        <a href="/news" class="homeNoticeCard"><small>2026,12.10일</small><b>교회 김장 하는 날</b><p>목사님 댁에서 교회 및 개인 김장을 합니다.
+원하는 성도는 누구나 오셔서 함께 즐거운 김장김치를 담워요. 주일에는 김장김치와 함께 수육을 시식하겠습니다.</p><i>↗</i></a>
+        <a href="/news" class="homeNoticeCard"><small>2026, 11월 8일</small><b>추수감사절 '우리 목장의 감사 이야기'</b><p>11월 8일 11시 예배 후, 감사 축제의 시간이 있습니다. 목장별로 감사 카드와 감사 선언문 선포, 감사 세레머니로 가을의 풍성함을 함께 나누고자 합니다.
+잔치에 vip를 초대해 보아요.</p><i>↗</i></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="visitBanner">
+    <img data-slot="index_10" class="fill" src="images/photo17.jpg" alt="엔터교회 오시는 길" loading="lazy">
+    <div class="visitShade"></div>
+    <div class="visitInner">
+      <p class="sectionKicker lightKicker">VISIT ENTERCHURCH</p>
+      <h2>처음 오셔도 괜찮습니다.<br>기쁜 마음으로 기다릴게요.</h2>
+      <p>서울 신촌역 인근 · 신촌아리움 지층</p>
+      <a href="/location" class="outlineButton">오시는 길 확인 ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footerTop">
+    <img src="images/enterchurch-logo-white.png" alt="엔터교회">
+    <div class="footerContact">
+      <p>엔터테인먼트로 영혼을 구원하여<br>제자 삼는 교회</p>
+      <a href="tel:07088238165">070-8823-8165</a>
+      <a href="mailto:heehee1786@naver.com">heehee1786@naver.com</a>
+    </div>
+  </div>
+  <div class="footerLinks">
+    <a href="https://www.instagram.com/enterchurch/" target="_blank" rel="noreferrer">Instagram</a>
+    <a href="https://www.youtube.com/@enterch" target="_blank" rel="noreferrer">YouTube</a>
+    <a href="https://www.facebook.com/profile.php?id=61592216696913" target="_blank" rel="noreferrer">Facebook</a>
+  </div>
+  <p class="copyright">© 2026 ENTERCHURCH. ALL RIGHTS RESERVED.</p>
+</footer>
 
 <script>
-(function(){
-  var REPO='goodworks21/enterchurch', BRANCH='main';
-  var META={"groups": {"index": "메인 페이지", "about": "교회소개 페이지", "sermon": "말씀 페이지", "homechurch": "가정교회 페이지", "mokjang": "목장공동체 페이지", "news": "교회소식 페이지", "ministry": "엔터사역 페이지", "location": "오시는 길 페이지"}, "labels": {"index_01": "첫 화면 큰 배경", "index_02": "둘러보기 카드 ① 교회소개", "index_03": "둘러보기 카드 ② 말씀", "index_04": "둘러보기 카드 ③ 가정교회", "index_05": "둘러보기 카드 ④ 목장공동체", "index_06": "둘러보기 카드 ⑤ 교회소식", "index_07": "둘러보기 카드 ⑥ 엔터사역", "index_08": "둘러보기 카드 ⑦ 오시는 길", "index_09": "최신 말씀 영역 사진", "index_10": "방문 안내 배경", "about_01": "첫 화면 배경", "about_02": "담임목사 박영열 사진", "about_03": "부목사 김현희 사진", "sermon_01": "첫 화면 배경", "homechurch_01": "첫 화면 배경", "homechurch_02": "사진 묶음 ① 왼쪽 큰 사진", "homechurch_03": "사진 묶음 ② 오른쪽 위", "homechurch_04": "사진 묶음 ③ 오른쪽 아래", "mokjang_01": "첫 화면 배경", "mokjang_02": "블레싱 목장", "mokjang_03": "예향 목장", "mokjang_04": "그레이스 목장", "mokjang_05": "두마게티 목장", "news_01": "첫 화면 배경", "ministry_01": "첫 화면 배경", "ministry_02": "콘텐츠 영역 큰 사진", "ministry_03": "현장 사진 ① 문화 모임 공연", "ministry_04": "현장 사진 ② 해외 찬양 집회", "ministry_05": "현장 사진 ③ 초청 찬양·간증 집회", "ministry_06": "현장 사진 ④ VIP 초청 공연", "ministry_07": "현장 사진 ⑤ 카페 문화 콘서트", "ministry_08": "현장 사진 ⑥ 소망교도소 콘서트", "location_01": "첫 화면 배경", "location_02": "약도"}, "hints": {"index_01": "페이지 맨 위, '삶이 예배가 되고' 제목 뒤 사진", "index_02": "'엔터교회를 만나보세요' 첫 번째 큰 카드", "index_03": "'엔터교회를 만나보세요' 두 번째 카드", "index_04": "'엔터교회를 만나보세요' 세 번째 카드", "index_05": "'엔터교회를 만나보세요' 네 번째 카드", "index_06": "'엔터교회를 만나보세요' 다섯 번째 카드", "index_07": "'엔터교회를 만나보세요' 여섯 번째 큰 카드", "index_08": "'엔터교회를 만나보세요' 마지막 카드", "index_09": "어두운 배경 'LATEST MESSAGE' 왼쪽 큰 사진", "index_10": "맨 아래 '처음 오셔도 괜찮습니다' 뒤 사진", "about_01": "'교회소개' 큰 제목 뒤 사진", "about_02": "'우리의 섬김이' 첫 번째 카드", "about_03": "'우리의 섬김이' 두 번째 카드(화살표 넘김)", "sermon_01": "'말씀' 큰 제목 뒤 사진", "homechurch_01": "'가정교회' 큰 제목 뒤 사진", "homechurch_02": "'삶을 나누는 공동체' 글씨가 붙은 사진", "homechurch_03": "'함께 자라는 믿음의 가족' 글씨가 붙은 사진", "homechurch_04": "'서로를 환대하는 가족' 글씨가 붙은 사진", "mokjang_01": "'목장공동체' 큰 제목 뒤 사진", "mokjang_02": "목장 카드 첫 번째", "mokjang_03": "목장 카드 두 번째", "mokjang_04": "목장 카드 세 번째", "mokjang_05": "목장 카드 네 번째", "news_01": "'교회소식' 큰 제목 뒤 사진", "ministry_01": "'엔터사역' 큰 제목 뒤 사진", "ministry_02": "'콘텐츠로 사람을 만나고' 왼쪽 사진", "ministry_03": "'엔터사역 현장' 윗줄 왼쪽", "ministry_04": "'엔터사역 현장' 윗줄 가운데", "ministry_05": "'엔터사역 현장' 윗줄 오른쪽", "ministry_06": "'엔터사역 현장' 아랫줄 왼쪽", "ministry_07": "'엔터사역 현장' 아랫줄 가운데", "ministry_08": "'엔터사역 현장' 아랫줄 오른쪽", "location_01": "'오시는 길' 큰 제목 뒤 사진", "location_02": "'예배 장소 안내' 오른쪽 정사각형 그림"}, "slots": ["index_01", "index_02", "index_03", "index_04", "index_05", "index_06", "index_07", "index_08", "index_09", "index_10", "about_01", "about_02", "about_03", "sermon_01", "homechurch_01", "homechurch_02", "homechurch_03", "homechurch_04", "mokjang_01", "mokjang_02", "mokjang_03", "mokjang_04", "mokjang_05", "news_01", "ministry_01", "ministry_02", "location_01", "location_02"]};
-  var state={news:null,bulletin:null,images:null,ministry:null}, dirty={news:false,bulletin:false,images:false,ministry:false};
-  var pending={}; // 업로드할 새 사진: tempUrl -> {file, path}
-  var token=sessionStorage.getItem('ecToken')||'';
-
-  function $(s){return document.querySelector(s)}
-  function toast(t,ms){var e=$('#toast');e.innerHTML=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},ms||3500)}
-  function abs(p){p=String(p||'');return /^(https?:|data:|blob:|\/)/.test(p)?p:'/'+p.replace(/^\.?\//,'')}
-  function markDirty(k){dirty[k]=true;var b=$('#saveBtn');b.disabled=false;b.classList.add('dirty')}
-  function b64enc(str){return btoa(unescape(encodeURIComponent(str)))}
-  function b64dec(b){return decodeURIComponent(escape(atob(b.replace(/\n/g,''))))}
-
-  /* ---------- 로그인 (Netlify GitHub 로그인) ---------- */
-  function login(){
-    return new Promise(function(res,rej){
-      var url='https://api.netlify.com/auth?provider=github&site_id='+encodeURIComponent(location.hostname)+'&scope=repo';
-      var w=window.open(url,'ecAuth','width=620,height=720');
-      if(!w){rej('팝업이 막혔어요. 팝업 허용 후 다시 눌러 주세요.');return}
-      function onMsg(e){
-        if(e.origin!=='https://api.netlify.com')return;
-        if(e.data==='authorizing:github'){w.postMessage(e.data,e.origin);return}
-        var m=String(e.data).match(/^authorization:github:(success|error):(.*)$/);
-        if(!m)return;
-        window.removeEventListener('message',onMsg);
-        if(m[1]==='success'){try{res(JSON.parse(m[2]).token)}catch(x){rej('로그인 응답 오류')}}
-        else rej(m[2]);
-      }
-      window.addEventListener('message',onMsg);
-    });
-  }
-  function setLoggedIn(){ $('#loginBtn').textContent='로그아웃'; $('#who').textContent='로그인됨 · 고친 뒤 ‘게시’를 누르세요'; }
-  $('#loginBtn').onclick=function(){
-    if(token){token='';sessionStorage.removeItem('ecToken');$('#loginBtn').textContent='로그인';$('#who').textContent='보면서 바로 고치고, 다 되면 ‘게시’를 누르세요';return}
-    login().then(function(t){token=t;sessionStorage.setItem('ecToken',t);setLoggedIn();toast('로그인되었습니다.');loadFromGitHub()}).catch(function(e){toast('로그인하지 못했어요: '+e,6000)});
-  };
-
-  /* ---------- GitHub 파일 읽기/쓰기 ---------- */
-  function gh(path,opt){
-    opt=opt||{};opt.headers=Object.assign({'Authorization':'token '+token,'Accept':'application/vnd.github+json'},opt.headers||{});
-    opt.cache='no-store';
-    return fetch('https://api.github.com/repos/'+REPO+'/contents/'+path+(opt.method?'':'?ref='+BRANCH+'&_='+Date.now()),opt).then(function(r){
-      if(r.status===404)return null;
-      if(!r.ok)return r.json().then(function(j){throw new Error(j.message||r.status)});
-      return r.json();
-    });
-  }
-  function getJSON(path){return gh(path).then(function(f){return f?{data:JSON.parse(b64dec(f.content)),sha:f.sha}:{data:null,sha:null}})}
-  function putFile(path,b64,msg,retry){
-    return gh(path).then(function(f){
-      var body={message:msg,content:b64,branch:BRANCH};if(f&&f.sha)body.sha=f.sha;
-      return gh(path,{method:'PUT',body:JSON.stringify(body),headers:{'Content-Type':'application/json'}});
-    }).catch(function(e){
-      if((retry||0)<3&&/does not match|409|sha/i.test(e.message)){return new Promise(function(r){setTimeout(r,1500)}).then(function(){return putFile(path,b64,msg,(retry||0)+1)})}
-      throw e;
-    });
-  }
-
-  /* ---------- 데이터 불러오기 ---------- */
-  function loadPublic(){
-    return Promise.all(['news','bulletin','images','ministry'].map(function(k){return fetch('/content/'+k+'.json',{cache:'no-store'}).then(function(r){return r.json()}).catch(function(){return null})}))
-      .then(function(a){state.news=a[0]||{posts:[]};state.bulletin=a[1]||{};state.images=a[2]||{};state.ministry=a[3]||{items:[]};renderAll()});
-  }
-  function loadFromGitHub(){
-    if(Object.keys(dirty).some(function(k){return dirty[k]}))return; // 고치던 내용은 덮지 않음
-    Promise.all(['news','bulletin','images','ministry'].map(function(k){return getJSON('content/'+k+'.json')})).then(function(a){
-      if(a[0].data)state.news=a[0].data; if(a[1].data)state.bulletin=a[1].data; if(a[2].data)state.images=a[2].data; if(a[3].data)state.ministry=a[3].data; renderAll();
-    }).catch(function(e){toast('최신 내용을 불러오지 못했어요: '+e.message,6000)});
-  }
-
-  /* ---------- 사진 고르기 (자동으로 크기 줄임) ---------- */
-  function pickImage(cb,multi){
-    var inp=$('#filePick');inp.value='';inp.multiple=!!multi;
-    inp.onchange=function(){var fs=[].slice.call(inp.files);if(!fs.length)return;
-      Promise.all(fs.map(function(f,i){return shrink(f).then(function(blob){
-        var safe=(f.name.replace(/\.[^.]+$/,'').replace(/[^a-zA-Z0-9_-]/g,'')||'photo').slice(0,40);
-        var path='images/uploads/'+Date.now()+'-'+i+'-'+safe+'.jpg';
-        var url=URL.createObjectURL(blob);pending[url]={blob:blob,path:path};return url;
-      })})).then(function(urls){multi?cb(urls):cb(urls[0])});
-    };
-    inp.click();
-  }
-  function picsOf(p){if(!p.images){p.images=p.image?[p.image]:[];delete p.image}return p.images}
-  function renderPicRow(box,arr,onChange){
-    box.innerHTML='';
-    arr.forEach(function(u,i){var t=document.createElement('div');t.className='picTh';
-      t.innerHTML='<img src="'+abs(u)+'">'+(i===0?'<span class="first">대표</span>':'')+'<button class="x" type="button" title="빼기">×</button><div class="mv"><button type="button" data-d="-1">◀</button><button type="button" data-d="1">▶</button></div>';
-      t.querySelector('.x').onclick=function(){arr.splice(i,1);onChange()};
-      t.querySelectorAll('.mv button').forEach(function(b){b.onclick=function(){var j=i+(+b.dataset.d);if(j<0||j>=arr.length)return;arr.splice(j,0,arr.splice(i,1)[0]);onChange()}});
-      box.appendChild(t)});
-    var add=document.createElement('button');add.type='button';add.className='picAdd';add.textContent='＋ 사진 추가';
-    add.onclick=function(){pickImage(function(urls){[].push.apply(arr,urls);onChange()},true)};
-    box.appendChild(add);
-  }
-  function shrink(file){
-    return new Promise(function(res){
-      var img=new Image();img.onload=function(){
-        var max=2400,w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,max/Math.max(w,h));
-        var c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);
-        c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(function(b){res(b)},'image/jpeg',.86);
-      };img.src=URL.createObjectURL(file);
-    });
-  }
-
-  /* ---------- 주보·소식 그리기 ---------- */
-  function renderBulletin(){
-    var b=state.bulletin||{};
-    var d=$('#bDate');d.textContent=b.date_label||'';d.oninput=function(){state.bulletin.date_label=d.textContent.trim();markDirty('bulletin')};
-    [['#bFront','front'],['#bBack','back']].forEach(function(x){
-      var a=$(x[0]);a.querySelector('img').src=abs(b[x[1]]);
-      a.onclick=function(){pickImage(function(u){state.bulletin[x[1]]=u;a.querySelector('img').src=u;a.classList.add('changed');markDirty('bulletin')})};
-    });
-  }
-  function renderPosts(){
-    var box=$('#posts');box.innerHTML='';var ps=state.news.posts=state.news.posts||[];
-    ps.forEach(function(p,i){
-      var arr=picsOf(p);
-      var c=document.createElement('div');c.className='homeNoticeCard editCard'+(arr.length?' hasImg':'');
-      var imgHtml=arr.length?'<span class="noticeImg"><img src="'+abs(arr[0])+'">'+(arr.length>1?'<em class="picCount">+'+(arr.length-1)+'</em>':'')+'</span>':'';
-      c.innerHTML=imgHtml+'<div class="picRow"></div>'+'<small contenteditable="true" data-k="date" data-ph="날짜"></small><b contenteditable="true" data-k="title" data-ph="제목을 쓰세요"></b><p contenteditable="true" data-k="body" data-ph="내용을 쓰세요"></p>'+
-        '<div class="cardTools"><button class="tBtn" data-a="up" type="button">↑ 위로</button><button class="tBtn" data-a="down" type="button">↓ 아래로</button>'+'<button class="tBtn del" data-a="del" type="button">삭제</button>'+
-        '<label class="homeChk"><input type="checkbox" data-a="home"'+(p.home?' checked':'')+'> 메인</label></div>';
-      ['date','title','body'].forEach(function(k){var el=c.querySelector('[data-k="'+k+'"]');el.textContent=p[k]||'';
-        el.addEventListener('input',function(){p[k]=el.innerText.replace(/\n+$/,'');markDirty('news')});
-        if(k!=='body')el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();el.blur()}});
-      });
-      renderPicRow(c.querySelector('.picRow'),arr,function(){markDirty('news');renderPosts()});
-      c.querySelectorAll('[data-a]').forEach(function(btn){
-        var a=btn.dataset.a;
-        if(a==='home'){btn.onchange=function(){if(btn.checked&&ps.filter(function(q){return q.home}).length>=3){btn.checked=false;toast('메인에는 최대 3개까지 나와요. 다른 소식의 체크를 먼저 빼 주세요.');return}p.home=btn.checked;markDirty('news')};return}
-        btn.onclick=function(){
-          if(a==='up'&&i>0){ps.splice(i-1,0,ps.splice(i,1)[0])}
-          else if(a==='down'&&i<ps.length-1){ps.splice(i+1,0,ps.splice(i,1)[0])}
-          else if(a==='noimg'){delete p.image}
-          else if(a==='del'){if(!confirm('‘'+(p.title||'이 소식')+'’을(를) 삭제할까요?'))return;ps.splice(i,1)}
-          else return;
-          markDirty('news');renderPosts();
-        };
-      });
-      box.appendChild(c);
-    });
-    var add=document.createElement('div');add.className='addCard';add.textContent='＋ 새 소식 추가';
-    add.onclick=function(){ps.unshift({date:'',title:'',body:'',images:[],home:false});markDirty('news');renderPosts();var t=box.querySelector('[data-k="date"]');if(t)t.focus()};
-    box.insertBefore(add,box.firstChild);
-  }
-
-  /* ---------- 사진 관리 그리기 ---------- */
-  function renderPhotos(){
-    var box=$('#photoGroups');box.innerHTML='';var g=state.images||{};
-    Object.keys(META.groups).forEach(function(gk){
-      if(!g[gk])return;
-      var sec=document.createElement('div');sec.className='photoGroup';
-      sec.innerHTML='<h3>'+META.groups[gk]+'</h3><div class="photoGrid"></div>';
-      var grid=sec.querySelector('.photoGrid');var n=0;
-      Object.keys(g[gk]).forEach(function(k){
-        n++;var it=document.createElement('div');it.className='photoItem';
-        it.innerHTML='<div class="imgSlot"><img src="'+abs(g[gk][k])+'"><span class="over">사진 바꾸기</span></div><p><b>'+String(n).padStart(2,'0')+'. '+(META.labels[k]||k)+'</b><span>'+(META.hints[k]||'')+'</span></p>';
-        it.querySelector('.imgSlot').onclick=function(){pickImage(function(u){g[gk][k]=u;it.querySelector('img').src=u;it.classList.add('changed');markDirty('images')})};
-        grid.appendChild(it);
-      });
-      box.appendChild(sec);
-    });
-  }
-  function renderMinistry(){
-    var box=$('#minItems');box.innerHTML='';var its=state.ministry.items=state.ministry.items||[];
-    var add=document.createElement('div');add.className='addCard';add.textContent='＋ 새 행사 추가';
-    add.onclick=function(){its.unshift({title:'',images:[]});markDirty('ministry');renderMinistry();var t=box.querySelector('b[contenteditable]');if(t)t.focus()};
-    box.appendChild(add);
-    its.forEach(function(it,i){var arr=picsOf(it);
-      var c=document.createElement('div');c.className='minCard';
-      c.innerHTML='<figure class="cover">'+(arr.length?'<img src="'+abs(arr[0])+'">'+(arr.length>1?'<em class="picCount" style="top:12px;right:12px;bottom:auto">+'+(arr.length-1)+'</em>':''):'')+'<figcaption></figcaption></figure>'+
-        '<b contenteditable="true" data-ph="행사 이름을 쓰세요"></b><div class="picRow"></div>'+
-        '<div class="cardTools"><button class="tBtn" data-a="up" type="button">↑ 앞으로</button><button class="tBtn" data-a="down" type="button">↓ 뒤로</button><button class="tBtn del" data-a="del" type="button">삭제</button></div>';
-      var t=c.querySelector('b'),cap=c.querySelector('figcaption');t.textContent=it.title||'';cap.textContent=it.title||'';
-      t.addEventListener('input',function(){it.title=t.textContent.trim();cap.textContent=it.title;markDirty('ministry')});
-      t.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();t.blur()}});
-      renderPicRow(c.querySelector('.picRow'),arr,function(){markDirty('ministry');renderMinistry()});
-      c.querySelectorAll('[data-a]').forEach(function(btn){btn.onclick=function(){var a=btn.dataset.a;
-        if(a==='up'&&i>0)its.splice(i-1,0,its.splice(i,1)[0]);else if(a==='down'&&i<its.length-1)its.splice(i+1,0,its.splice(i,1)[0]);
-        else if(a==='del'){if(!confirm('‘'+(it.title||'이 행사')+'’을(를) 삭제할까요?'))return;its.splice(i,1)}else return;
-        markDirty('ministry');renderMinistry()}});
-      box.appendChild(c)});
-  }
-  function normImages(g){ // 예전(한 줄) 형식도 페이지별로 묶어서 읽음
-    g=g||{};var out={};
-    Object.keys(g).forEach(function(k){var v=g[k];
-      if(v&&typeof v==='object'){Object.keys(v).forEach(function(kk){(out[k]=out[k]||{})[kk]=v[kk]})}
-      else{var grp=k.split('_')[0];(out[grp]=out[grp]||{})[k]=v}});
-    var res={};META.slots.forEach(function(k){var grp=k.split('_')[0];var v=out[grp]&&out[grp][k];(res[grp]=res[grp]||{})[k]=v||''});
-    return res;
-  }
-  function renderAll(){state.images=normImages(state.images);renderBulletin();renderPosts();renderMinistry();renderPhotos()}
-
-  /* ---------- 게시 ---------- */
-  function blobB64(blob){return new Promise(function(res){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1])};r.readAsDataURL(blob)})}
-  function replaceTemp(obj){ // 임시 사진 주소를 실제 저장 경로로 바꿈
-    var s=JSON.stringify(obj);Object.keys(pending).forEach(function(u){s=s.split(u).join('/'+pending[u].path)});return JSON.parse(s);
-  }
-  $('#saveBtn').onclick=function(){
-    var run=function(){
-      $('#busy').classList.add('on');
-      var used=Object.keys(pending).filter(function(u){return JSON.stringify(state).indexOf(u)>=0});
-      var chain=Promise.resolve();
-      used.forEach(function(u){chain=chain.then(function(){return blobB64(pending[u].blob)}).then(function(b){return putFile(pending[u].path,b,'사진 올림')})});
-      ['bulletin','news','images','ministry'].forEach(function(k){if(!dirty[k])return;chain=chain.then(function(){
-        var data=replaceTemp(state[k]);if(k==='news')data.posts=data.posts.filter(function(p){return (p.title||'').trim()||(p.body||'').trim()||(p.images||[]).length});if(k==='ministry')data.items=data.items.filter(function(it){return (it.images||[]).length});
-        return putFile('content/'+k+'.json',b64enc(JSON.stringify(data,null,2)+'\n'),({bulletin:'주보',news:'교회소식',images:'사진',ministry:'엔터사역 현장'})[k]+' 수정').then(function(){state[k]=data});
-      })});
-      chain.then(function(){
-        dirty={news:false,bulletin:false,images:false,ministry:false};pending={};
-        $('#saveBtn').disabled=true;$('#saveBtn').classList.remove('dirty');$('#busy').classList.remove('on');
-        document.querySelectorAll('.changed').forEach(function(e){e.classList.remove('changed')});renderAll();
-        toast('게시했어요! 1~2분 뒤 홈페이지에 반영됩니다.',6000);
-      }).catch(function(e){$('#busy').classList.remove('on');toast('저장하지 못했어요: '+e.message+'<br>다시 로그인한 뒤 ‘게시’를 눌러 주세요.',8000);if(/credentials|401/i.test(e.message)){token='';sessionStorage.removeItem('ecToken');$('#loginBtn').textContent='로그인'}});
-    };
-    if(token)run(); else login().then(function(t){token=t;sessionStorage.setItem('ecToken',t);setLoggedIn();run()}).catch(function(e){toast('로그인하지 못했어요: '+e,6000)});
-  };
-
-  window.addEventListener('beforeunload',function(e){if(Object.keys(dirty).some(function(k){return dirty[k]})){e.preventDefault();e.returnValue=''}});
-  document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){
-    document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
-    document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id==='pane-'+b.dataset.tab)});
-  }});
-
-  loadPublic().then(function(){if(token){setLoggedIn();loadFromGitHub()}}).catch(function(){toast('내용을 불러오지 못했어요. 새로고침해 주세요.',6000)});
-})();
+  const hd=document.getElementById('siteHeader'),tg=document.getElementById('menuToggle'),mn=document.getElementById('mobileNav');
+  const onScroll=()=>hd.classList.toggle('scrolled',window.scrollY>40||mn.classList.contains('open'));
+  window.addEventListener('scroll',onScroll);onScroll();
+  tg.addEventListener('click',()=>{const o=mn.classList.toggle('open');tg.classList.toggle('open',o);tg.setAttribute('aria-expanded',o);onScroll();});
 </script>
+<script src="/content.js"></script>
 </body>
 </html>
