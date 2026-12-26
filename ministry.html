@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엔터사역 | 엔터교회</title>
+<meta name="description" content="엔터테인먼트로 영혼을 구원하여 제자 삼는 교회">
+<link rel="icon" href="images/enterchurch-symbol.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="siteHeader darkHeader" id="siteHeader">
+  <a href="index.html" class="brand" aria-label="엔터교회 홈">
+    <img src="images/enterchurch-logo-color.png" alt="엔터교회" class="logoColor">
+    <img src="images/enterchurch-logo-white.png" alt="엔터교회" class="logoWhite">
+  </a>
+  <nav class="desktopNav" aria-label="주요 메뉴">
+    <a href="/about">교회소개</a>
+    <a href="/sermon">말씀</a>
+    <a href="/homechurch">가정교회</a>
+    <a href="/mokjang">목장공동체</a>
+    <a href="/news">교회소식</a>
+    <a href="/ministry" class="active">엔터사역</a>
+    <a href="/location">오시는 길</a>
+  </nav>
+  <div class="headerWrap"><a href="/news" class="headerAction">이번 주 주보</a></div>
+  <button class="menuToggle" id="menuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
+</header>
+<nav class="mobileNav" id="mobileNav" aria-label="모바일 메뉴">
+  <a href="/about">교회소개</a>
+  <a href="/sermon">말씀</a>
+  <a href="/homechurch">가정교회</a>
+  <a href="/mokjang">목장공동체</a>
+  <a href="/news">교회소식</a>
+  <a href="/ministry" class="active">엔터사역</a>
+  <a href="/location">오시는 길</a>
+</nav>
+
+<main>
+  <section class="pageHero">
+    <img data-slot="ministry_01" class="fill" src="images/photo10.jpg" alt="엔터사역" style="object-position:60% 60%">
+    <div class="pageShade"></div>
+    <div class="pageHeroCopy">
+      <p class="sectionKicker">ENTER MINISTRY</p>
+      <h1>엔터사역</h1>
+      <p>콘텐츠와 문화, 엔터테인먼트를 통해 마음의 문을 열고 복음을 전합니다.</p>
+    </div>
+  </section>
+  <section class="block dark">
+    <div class="blockInner split" style="grid-template-columns:1.25fr 1fr">
+      <div class="wideImg" style="aspect-ratio:1.12/1;box-shadow:none"><img data-slot="ministry_02" class="fill" src="images/ministry-culture.jpg" alt="엔터교회 공연" loading="lazy"></div>
+      <div>
+        <p class="sectionKicker lightKicker">CONTENT &amp; CULTURE</p>
+        <h2 style="font-size:clamp(40px,4.6vw,66px);line-height:1.14;letter-spacing:-.05em;margin-bottom:24px;color:#fff">콘텐츠로 사람을 만나고<br>복음으로 마음을 잇습니다.</h2>
+        <p style="color:#ffffffa6;font-size:15px;line-height:1.9">콘서트, 찬양, 문화 모임을 통해 교회 밖의 이웃들과 자연스럽게 만납니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block light">
+    <div class="blockInner">
+      <div class="blockHead"><p class="sectionKicker">GALLERY</p><h2>엔터사역 현장</h2><p>사진을 중심으로 엔터교회의 콘텐츠·문화·선교 사역을 소개합니다.</p></div>
+      <div class="gal">
+        <figure><img data-slot="ministry_03" class="fill" src="images/ministry-g1.jpg" alt="문화 모임 공연" loading="lazy"><figcaption>문화 모임 공연</figcaption></figure>
+        <figure><img data-slot="ministry_04" class="fill" src="images/ministry-g3.jpg" alt="해외 찬양 집회" loading="lazy"><figcaption>해외 찬양 집회</figcaption></figure>
+        <figure><img data-slot="ministry_05" class="fill" src="images/ministry-g2.jpg" alt="나들 목사 초청 찬양·간증 집회" loading="lazy" style="object-position:center top"><figcaption>나들 목사 초청 찬양·간증 집회</figcaption></figure>
+        <figure><img data-slot="ministry_06" class="fill" src="images/photo11.jpg" alt="VIP 초청 공연" loading="lazy" style="object-position:center 38%"><figcaption>VIP 초청 공연</figcaption></figure>
+        <figure><img data-slot="ministry_07" class="fill" src="images/ministry-g5.jpg" alt="카페 문화 콘서트" loading="lazy"><figcaption>카페 문화 콘서트</figcaption></figure>
+        <figure><img data-slot="ministry_08" class="fill" src="images/ministry-culture.jpg" alt="소망교도소 콘서트" loading="lazy"><figcaption>소망교도소 콘서트</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footerTop">
+    <img src="images/enterchurch-logo-white.png" alt="엔터교회">
+    <div class="footerContact">
+      <p>엔터테인먼트로 영혼을 구원하여<br>제자 삼는 교회</p>
+      <a href="tel:07088238165">070-8823-8165</a>
+      <a href="mailto:heehee1786@naver.com">heehee1786@naver.com</a>
+    </div>
+  </div>
+  <div class="footerLinks">
+    <a href="https://www.instagram.com/enterchurch/" target="_blank" rel="noreferrer">Instagram</a>
+    <a href="https://www.youtube.com/@enterch" target="_blank" rel="noreferrer">YouTube</a>
+    <a href="https://www.facebook.com/profile.php?id=61592216696913" target="_blank" rel="noreferrer">Facebook</a>
+  </div>
+  <p class="copyright">© 2026 ENTERCHURCH. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<script>
+  const hd=document.getElementById('siteHeader'),tg=document.getElementById('menuToggle'),mn=document.getElementById('mobileNav');
+  const onScroll=()=>hd.classList.toggle('scrolled',window.scrollY>40||mn.classList.contains('open'));
+  window.addEventListener('scroll',onScroll);onScroll();
+  tg.addEventListener('click',()=>{const o=mn.classList.toggle('open');tg.classList.toggle('open',o);tg.setAttribute('aria-expanded',o);onScroll();});
+</script>
+<script src="/content.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+# 엔터교회 홈페이지 관리 설정
+# GitHub 저장소: goodworks21/enterchurch
+backend:
+  name: github
+  repo: goodworks21/enterchurch
+  branch: main
+  commit_messages:
+    update: '{{collection}} 수정'
+locale: ko
+site_url: https://www.enterchurch.co.kr
+display_url: https://www.enterchurch.co.kr
+logo_url: /images/enterchurch-logo-color.png
+media_folder: images/uploads
+public_folder: /images/uploads
+collections:
+  - name: manage
+    label: 홈페이지 관리
+    editor: {preview: false}
+    files:
+      - name: bulletin
+        label: 이번 주 주보
+        file: content/bulletin.json
+        fields:
+          - {name: date_label, label: '주보 날짜 (예: 2026년 12월 27일)', widget: string}
+          - {name: front, label: '주보 앞면 (가로 이미지)', widget: image}
+          - {name: back, label: '주보 뒷면 (가로 이미지)', widget: image}
+      - name: news
+        label: 교회소식
+        file: content/news.json
+        fields:
+          - name: posts
+            label: 소식 목록 (맨 위가 가장 먼저 보입니다)
+            label_singular: 소식
+            widget: list
+            summary: '{{fields.date}} · {{fields.title}}'
+            fields:
+              - {name: date, label: 날짜, widget: string}
+              - {name: title, label: 제목, widget: string}
+              - {name: body, label: 내용, widget: text}
+              - {name: image, label: '사진 (선택)', widget: image, required: false}
+              - {name: home, label: '메인 화면에 표시 (최대 3개)', widget: boolean, default: false, required: false}
+      - name: images
+        label: 사진 관리
+        file: content/images.json
+        fields:
+          - {name: index_01, label: "메인 · 01 · 엔터교회 공동체", widget: image}
+          - {name: index_02, label: "메인 · 02 · 교회소개", widget: image}
+          - {name: index_03, label: "메인 · 03 · 말씀", widget: image}
+          - {name: index_04, label: "메인 · 04 · 가정교회", widget: image}
+          - {name: index_05, label: "메인 · 05 · 목장공동체", widget: image}
+          - {name: index_06, label: "메인 · 06 · 교회소식", widget: image}
+          - {name: index_07, label: "메인 · 07 · 엔터사역", widget: image}
+          - {name: index_08, label: "메인 · 08 · 오시는 길", widget: image}
+          - {name: index_09, label: "메인 · 09 · 엔터교회 말씀", widget: image}
+          - {name: index_10, label: "메인 · 10 · 엔터교회 오시는 길", widget: image}
+          - {name: about_01, label: "교회소개 · 01 · 교회소개", widget: image}
+          - {name: about_02, label: "교회소개 · 02 · 박영열", widget: image}
+          - {name: about_03, label: "교회소개 · 03 · 김현희", widget: image}
+          - {name: sermon_01, label: "말씀 · 01 · 말씀", widget: image}
+          - {name: homechurch_01, label: "가정교회 · 01 · 가정교회", widget: image}
+          - {name: homechurch_02, label: "가정교회 · 02 · 삶을 나누는 공동체", widget: image}
+          - {name: homechurch_03, label: "가정교회 · 03 · 함께 자라는 믿음의 가족", widget: image}
+          - {name: homechurch_04, label: "가정교회 · 04 · 서로를 환대하는 가족", widget: image}
+          - {name: mokjang_01, label: "목장공동체 · 01 · 목장공동체", widget: image}
+          - {name: mokjang_02, label: "목장공동체 · 02 · 블레싱 목장", widget: image}
+          - {name: mokjang_03, label: "목장공동체 · 03 · 예향 목장", widget: image}
+          - {name: mokjang_04, label: "목장공동체 · 04 · 그레이스 목장", widget: image}
+          - {name: mokjang_05, label: "목장공동체 · 05 · 두마게티 목장", widget: image}
+          - {name: news_01, label: "교회소식 · 01 · 교회소식", widget: image}
+          - {name: ministry_01, label: "엔터사역 · 01 · 엔터사역", widget: image}
+          - {name: ministry_02, label: "엔터사역 · 02 · 엔터교회 공연", widget: image}
+          - {name: ministry_03, label: "엔터사역 · 03 · 문화 모임 공연", widget: image}
+          - {name: ministry_04, label: "엔터사역 · 04 · 해외 찬양 집회", widget: image}
+          - {name: ministry_05, label: "엔터사역 · 05 · 나들 목사 초청 찬양·간증 집회", widget: image}
+          - {name: ministry_06, label: "엔터사역 · 06 · VIP 초청 공연", widget: image}
+          - {name: ministry_07, label: "엔터사역 · 07 · 카페 문화 콘서트", widget: image}
+          - {name: ministry_08, label: "엔터사역 · 08 · 소망교도소 콘서트", widget: image}
+          - {name: location_01, label: "오시는 길 · 01 · 오시는 길", widget: image}
+          - {name: location_02, label: "오시는 길 · 02 · 엔터교회 오시는 길 약도 - 신촌역 1번 출구 앞 신촌아리움", widget: image}
