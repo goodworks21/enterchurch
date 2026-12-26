@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>홈페이지 관리 | 엔터교회</title>
+</head>
+<body>
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script>
+  /* 오른쪽 미리보기를 실제 홈페이지 모양으로 보여줍니다 */
+  (function(){
+    CMS.registerPreviewStyle('/style.css');
+    CMS.registerPreviewStyle('html{zoom:.5} body{background:#f7fbfd;padding:0;margin:0} .pvWrap{padding:40px 32px} .pvNote{font:13px/1.6 sans-serif;color:#667781;margin:0 0 24px;padding:10px 14px;background:#e7f7fc;border-radius:10px} .pvGroup{margin:0 0 40px} .pvGroup h3{font-size:20px;margin:0 0 14px;color:#0d2330} .pvGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px} .pvItem{background:#fff;border:1px solid #005b7f24;border-radius:14px;overflow:hidden} .pvItem img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e3f4fa} .pvItem p{margin:0;padding:10px 12px;font-size:12px;color:#0d2330;line-height:1.4} .pvSub{font-size:14px;font-weight:800;color:#0d2330;margin:40px 0 14px}', {raw:true});
+
+    function asset(getAsset, p){ if(!p) return ''; try{ var a=getAsset(p); return a ? a.toString() : p }catch(e){ return p } }
+    function toJS(v){ return v && v.toJS ? v.toJS() : v }
+
+    function noticeCard(p, getAsset){
+      var kids=[];
+      if(p.image) kids.push(h('span',{className:'noticeImg',key:'i'},h('img',{src:asset(getAsset,p.image)})));
+      kids.push(h('small',{key:'d'},p.date||''), h('b',{key:'t'},p.title||''), h('p',{key:'b'},p.body||''), h('i',{key:'a'},'↗'));
+      return h('div',{className:'homeNoticeCard'+(p.image?' hasImg':'')},kids);
+    }
+
+    CMS.registerPreviewTemplate('news', createClass({render:function(){
+      var g=this.props.getAsset, posts=toJS(this.props.entry.getIn(['data','posts']))||[];
+      var home=posts.filter(function(p){return p.home}); if(!home.length) home=posts.slice(0,3);
+      return h('div',{className:'pvWrap'},
+        h('p',{className:'pvNote'},'왼쪽에서 고치면 여기에 바로 보입니다. 위는 메인 화면, 아래는 교회소식 페이지 모양입니다.'),
+        h('p',{className:'sectionKicker'},'WEEKLY NEWS'),
+        h('h2',{style:{fontSize:'40px',letterSpacing:'-.05em',margin:'0 0 24px'}},'이번 주 교회소식'),
+        h('div',{className:'homeNoticeGrid'},home.slice(0,3).map(function(p,i){return h('div',{key:i},noticeCard(p,g))})),
+        h('div',{className:'pvSub'},'교회소식 페이지 (전체 '+posts.length+'건)'),
+        h('div',{className:'postList'},posts.map(function(p,i){return h('div',{key:i},noticeCard(p,g))}))
+      );
+    }}));
+
+    CMS.registerPreviewTemplate('bulletin', createClass({render:function(){
+      var g=this.props.getAsset, e=this.props.entry;
+      var d=e.getIn(['data','date_label'])||'', f=e.getIn(['data','front']), b=e.getIn(['data','back']);
+      return h('div',{className:'pvWrap'},
+        h('p',{className:'pvNote'},'교회소식 페이지의 주보 부분이 이렇게 보입니다.'),
+        h('p',{className:'sectionKicker'},'WEEKLY BULLETIN'),
+        h('h2',{style:{fontSize:'40px',letterSpacing:'-.05em',margin:'0 0 8px'}},'이번 주 주보'),
+        h('p',{style:{color:'#667781',margin:'0 0 24px'}},d+' 주보'),
+        h('div',{className:'bulletin'},
+          h('a',{},h('img',{src:asset(g,f),alt:'앞면'})),
+          h('a',{},h('img',{src:asset(g,b),alt:'뒷면'})))
+      );
+    }}));
+
+    var NAMES={index:'메인 페이지',about:'교회소개',sermon:'말씀',homechurch:'가정교회',mokjang:'목장공동체',news:'교회소식',ministry:'엔터사역',location:'오시는 길'};
+    CMS.registerPreviewTemplate('images', createClass({render:function(){
+      var g=this.props.getAsset, data=toJS(this.props.entry.get('data'))||{};
+      var fields=(this.props.collection && this.props.fields) ? toJS(this.props.fields) : [];
+      var labels={}; (fields||[]).forEach(function(grp){ (grp.fields||[]).forEach(function(f){ labels[f.name]=f.label }) });
+      return h('div',{className:'pvWrap'},
+        h('p',{className:'pvNote'},'지금 홈페이지에 들어간 사진입니다. 왼쪽에서 바꾸면 여기에 바로 보입니다.'),
+        Object.keys(NAMES).filter(function(k){return data[k]}).map(function(k){
+          return h('div',{className:'pvGroup',key:k},
+            h('h3',{},NAMES[k]),
+            h('div',{className:'pvGrid'},Object.keys(data[k]).map(function(s){
+              return h('div',{className:'pvItem',key:s},h('img',{src:asset(g,data[k][s])}),h('p',{},labels[s]||s));
+            })));
+        })
+      );
+    }}));
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "title": "문화 모임 공연",
+      "images": [
+        "/images/ministry-g1.jpg"
+      ]
+    },
+    {
+      "title": "해외 찬양 집회",
+      "images": [
+        "/images/ministry-g3.jpg"
+      ]
+    },
+    {
+      "title": "나들 목사 초청 찬양·간증 집회",
+      "images": [
+        "/images/ministry-g2.jpg"
+      ]
+    },
+    {
+      "title": "VIP 초청 공연",
+      "images": [
+        "/images/photo11.jpg"
+      ]
+    },
+    {
+      "title": "카페 문화 콘서트",
+      "images": [
+        "/images/ministry-g5.jpg"
+      ]
+    },
+    {
+      "title": "소망교도소 콘서트",
+      "images": [
+        "/images/ministry-culture.jpg"
+      ]
+    }
+  ]
+}
