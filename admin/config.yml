@@ -15,7 +15,6 @@ public_folder: /images/uploads
 collections:
   - name: manage
     label: 홈페이지 관리
-    editor: {preview: false}
     files:
       - name: bulletin
         label: 이번 주 주보
