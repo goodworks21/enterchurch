@@ -1,0 +1,118 @@
+# 엔터교회 홈페이지 관리 설정
+# GitHub 저장소: goodworks21/enterchurch
+backend:
+  name: github
+  repo: goodworks21/enterchurch
+  branch: main
+  commit_messages:
+    update: '{{collection}} 수정'
+locale: ko
+site_url: https://www.enterchurch.co.kr
+display_url: https://www.enterchurch.co.kr
+logo_url: /images/enterchurch-logo-color.png
+media_folder: images/uploads
+public_folder: /images/uploads
+collections:
+  - name: manage
+    label: 홈페이지 관리
+    files:
+      - name: bulletin
+        label: 이번 주 주보
+        file: content/bulletin.json
+        fields:
+          - {name: date_label, label: '주보 날짜 (예: 2026년 12월 27일)', widget: string}
+          - {name: front, label: '주보 앞면 (가로 이미지)', widget: image}
+          - {name: back, label: '주보 뒷면 (가로 이미지)', widget: image}
+      - name: news
+        label: 교회소식
+        file: content/news.json
+        fields:
+          - name: posts
+            label: 소식 목록 (맨 위가 가장 먼저 보입니다)
+            label_singular: 소식
+            widget: list
+            summary: '{{fields.date}} · {{fields.title}}'
+            fields:
+              - {name: date, label: 날짜, widget: string}
+              - {name: title, label: 제목, widget: string}
+              - {name: body, label: 내용, widget: text}
+              - {name: image, label: '사진 (선택)', widget: image, required: false}
+              - {name: home, label: '메인 화면에 표시 (최대 3개)', widget: boolean, default: false, required: false}
+      - name: images
+        label: 사진 관리
+        file: content/images.json
+        fields:
+          - name: index
+            label: "메인 페이지"
+            widget: object
+            collapsed: true
+            fields:
+              - {name: index_01, label: "01. 첫 화면 큰 배경", hint: "페이지 맨 위, '삶이 예배가 되고' 제목 뒤 사진", widget: image}
+              - {name: index_02, label: "02. 둘러보기 카드 ① 교회소개", hint: "'엔터교회를 만나보세요' 첫 번째 큰 카드", widget: image}
+              - {name: index_03, label: "03. 둘러보기 카드 ② 말씀", hint: "'엔터교회를 만나보세요' 두 번째 카드", widget: image}
+              - {name: index_04, label: "04. 둘러보기 카드 ③ 가정교회", hint: "'엔터교회를 만나보세요' 세 번째 카드", widget: image}
+              - {name: index_05, label: "05. 둘러보기 카드 ④ 목장공동체", hint: "'엔터교회를 만나보세요' 네 번째 카드", widget: image}
+              - {name: index_06, label: "06. 둘러보기 카드 ⑤ 교회소식", hint: "'엔터교회를 만나보세요' 다섯 번째 카드", widget: image}
+              - {name: index_07, label: "07. 둘러보기 카드 ⑥ 엔터사역", hint: "'엔터교회를 만나보세요' 여섯 번째 큰 카드", widget: image}
+              - {name: index_08, label: "08. 둘러보기 카드 ⑦ 오시는 길", hint: "'엔터교회를 만나보세요' 마지막 카드", widget: image}
+              - {name: index_09, label: "09. 최신 말씀 영역 사진", hint: "어두운 배경 'LATEST MESSAGE' 왼쪽 큰 사진", widget: image}
+              - {name: index_10, label: "10. 방문 안내 배경", hint: "맨 아래 '처음 오셔도 괜찮습니다' 뒤 사진", widget: image}
+          - name: about
+            label: "교회소개 페이지"
+            widget: object
+            collapsed: true
+            fields:
+              - {name: about_01, label: "01. 첫 화면 배경", hint: "'교회소개' 큰 제목 뒤 사진", widget: image}
+              - {name: about_02, label: "02. 담임목사 박영열 사진", hint: "'우리의 섬김이' 첫 번째 카드", widget: image}
+              - {name: about_03, label: "03. 부목사 김현희 사진", hint: "'우리의 섬김이' 두 번째 카드(화살표 넘김)", widget: image}
+          - name: sermon
+            label: "말씀 페이지"
+            widget: object
+            collapsed: true
+            fields:
+              - {name: sermon_01, label: "01. 첫 화면 배경", hint: "'말씀' 큰 제목 뒤 사진", widget: image}
+          - name: homechurch
+            label: "가정교회 페이지"
+            widget: object
+            collapsed: true
+            fields:
+              - {name: homechurch_01, label: "01. 첫 화면 배경", hint: "'가정교회' 큰 제목 뒤 사진", widget: image}
+              - {name: homechurch_02, label: "02. 사진 묶음 ① 왼쪽 큰 사진", hint: "'삶을 나누는 공동체' 글씨가 붙은 사진", widget: image}
+              - {name: homechurch_03, label: "03. 사진 묶음 ② 오른쪽 위", hint: "'함께 자라는 믿음의 가족' 글씨가 붙은 사진", widget: image}
+              - {name: homechurch_04, label: "04. 사진 묶음 ③ 오른쪽 아래", hint: "'서로를 환대하는 가족' 글씨가 붙은 사진", widget: image}
+          - name: mokjang
+            label: "목장공동체 페이지"
+            widget: object
+            collapsed: true
+            fields:
+              - {name: mokjang_01, label: "01. 첫 화면 배경", hint: "'목장공동체' 큰 제목 뒤 사진", widget: image}
+              - {name: mokjang_02, label: "02. 블레싱 목장", hint: "목장 카드 첫 번째", widget: image}
+              - {name: mokjang_03, label: "03. 예향 목장", hint: "목장 카드 두 번째", widget: image}
+              - {name: mokjang_04, label: "04. 그레이스 목장", hint: "목장 카드 세 번째", widget: image}
+              - {name: mokjang_05, label: "05. 두마게티 목장", hint: "목장 카드 네 번째", widget: image}
+          - name: news
+            label: "교회소식 페이지"
+            widget: object
+            collapsed: true
+            fields:
+              - {name: news_01, label: "01. 첫 화면 배경", hint: "'교회소식' 큰 제목 뒤 사진", widget: image}
+          - name: ministry
+            label: "엔터사역 페이지"
+            widget: object
+            collapsed: true
+            fields:
+              - {name: ministry_01, label: "01. 첫 화면 배경", hint: "'엔터사역' 큰 제목 뒤 사진", widget: image}
+              - {name: ministry_02, label: "02. 콘텐츠 영역 큰 사진", hint: "'콘텐츠로 사람을 만나고' 왼쪽 사진", widget: image}
+              - {name: ministry_03, label: "03. 현장 사진 ① 문화 모임 공연", hint: "'엔터사역 현장' 윗줄 왼쪽", widget: image}
+              - {name: ministry_04, label: "04. 현장 사진 ② 해외 찬양 집회", hint: "'엔터사역 현장' 윗줄 가운데", widget: image}
+              - {name: ministry_05, label: "05. 현장 사진 ③ 초청 찬양·간증 집회", hint: "'엔터사역 현장' 윗줄 오른쪽", widget: image}
+              - {name: ministry_06, label: "06. 현장 사진 ④ VIP 초청 공연", hint: "'엔터사역 현장' 아랫줄 왼쪽", widget: image}
+              - {name: ministry_07, label: "07. 현장 사진 ⑤ 카페 문화 콘서트", hint: "'엔터사역 현장' 아랫줄 가운데", widget: image}
+              - {name: ministry_08, label: "08. 현장 사진 ⑥ 소망교도소 콘서트", hint: "'엔터사역 현장' 아랫줄 오른쪽", widget: image}
+          - name: location
+            label: "오시는 길 페이지"
+            widget: object
+            collapsed: true
+            fields:
+              - {name: location_01, label: "01. 첫 화면 배경", hint: "'오시는 길' 큰 제목 뒤 사진", widget: image}
+              - {name: location_02, label: "02. 약도", hint: "'예배 장소 안내' 오른쪽 정사각형 그림", widget: image}
