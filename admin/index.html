@@ -182,7 +182,7 @@
       return r.json();
     });
   }
-  function getJSON(path){return gh(path).then(function(f){return f?{data:JSON.parse(b64dec(f.content)),sha:f.sha}:{data:null,sha:null}})}
+  function getJSON(path){return gh(path).then(function(f){return f?{data:JSON.parse(fixUp(b64dec(f.content))),sha:f.sha}:{data:null,sha:null}})}
   function putFile(path,b64,msg,retry){
     return gh(path).then(function(f){
       var body={message:msg,content:b64,branch:BRANCH};if(f&&f.sha)body.sha=f.sha;
@@ -193,9 +193,27 @@
     });
   }
 
+  var RAW='https://raw.githubusercontent.com/'+REPO+'/'+BRANCH+'/';
+  function fixUp(t){return t.split('"/images/uploads/').join('"'+RAW+'images/uploads/').split('"images/uploads/').join('"'+RAW+'images/uploads/')}
+  function api(path,method,body){
+    return fetch('https://api.github.com/repos/'+REPO+'/'+path+(method?'':(path.indexOf('?')<0?'?':'&')+'_='+Date.now()),{method:method||'GET',cache:'no-store',
+      headers:{'Authorization':'token '+token,'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined})
+      .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.message||r.status);return j})});
+  }
+  // 여러 파일을 커밋 한 번으로 저장 (사이트 반영 크레딧 절약)
+  function commitFiles(files,msg,retry){
+    var head,base;
+    return api('git/ref/heads/'+BRANCH).then(function(r){head=r.object.sha;return api('git/commits/'+head)}).then(function(c){base=c.tree.sha;
+      return Promise.all(files.map(function(f){return api('git/blobs','POST',{content:f.b64,encoding:'base64'}).then(function(b){return {path:f.path,mode:'100644',type:'blob',sha:b.sha}})}));
+    }).then(function(tree){return api('git/trees','POST',{base_tree:base,tree:tree})})
+      .then(function(t){return api('git/commits','POST',{message:msg,tree:t.sha,parents:[head]})})
+      .then(function(c){return api('git/refs/heads/'+BRANCH,'PATCH',{sha:c.sha})})
+      .catch(function(e){if((retry||0)<2&&/fast forward|422|409/i.test(e.message))return new Promise(function(r){setTimeout(r,1500)}).then(function(){return commitFiles(files,msg,(retry||0)+1)});throw e});
+  }
+
   /* ---------- 데이터 불러오기 ---------- */
   function loadPublic(){
-    return Promise.all(['news','bulletin','images','ministry'].map(function(k){return fetch('/content/'+k+'.json',{cache:'no-store'}).then(function(r){return r.json()}).catch(function(){return null})}))
+    return Promise.all(['news','bulletin','images','ministry'].map(function(k){return fetch(RAW+'content/'+k+'.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).catch(function(){return fetch('/content/'+k+'.json',{cache:'no-store'}).then(function(r){return r.text()})}).then(function(t){return JSON.parse(fixUp(t))}).catch(function(){return null})}))
       .then(function(a){state.news=a[0]||{posts:[]};state.bulletin=a[1]||{};state.images=a[2]||{};state.ministry=a[3]||{items:[]};renderAll()});
   }
   function loadFromGitHub(){
@@ -332,23 +350,26 @@
   /* ---------- 게시 ---------- */
   function blobB64(blob){return new Promise(function(res){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1])};r.readAsDataURL(blob)})}
   function replaceTemp(obj){ // 임시 사진 주소를 실제 저장 경로로 바꿈
-    var s=JSON.stringify(obj);Object.keys(pending).forEach(function(u){s=s.split(u).join('/'+pending[u].path)});return JSON.parse(s);
+    var s=JSON.stringify(obj);Object.keys(pending).forEach(function(u){s=s.split(u).join(RAW+pending[u].path)});return JSON.parse(s);
   }
   $('#saveBtn').onclick=function(){
     var run=function(){
       $('#busy').classList.add('on');
       var used=Object.keys(pending).filter(function(u){return JSON.stringify(state).indexOf(u)>=0});
-      var chain=Promise.resolve();
-      used.forEach(function(u){chain=chain.then(function(){return blobB64(pending[u].blob)}).then(function(b){return putFile(pending[u].path,b,'사진 올림')})});
-      ['bulletin','news','images','ministry'].forEach(function(k){if(!dirty[k])return;chain=chain.then(function(){
-        var data=replaceTemp(state[k]);if(k==='news'){data.posts=data.posts.filter(function(p){return (p.title||'').trim()||(p.body||'').trim()||(p.images||[]).length});data.posts.forEach(function(p){delete p.home});data.posts.sort(function(a,b){return (b.created||0)-(a.created||0)})}if(k==='ministry')data.items=data.items.filter(function(it){return (it.images||[]).length});
-        return putFile('content/'+k+'.json',b64enc(JSON.stringify(data,null,2)+'\n'),({bulletin:'주보',news:'교회소식',images:'사진',ministry:'엔터사역 현장'})[k]+' 수정').then(function(){state[k]=data});
-      })});
+      var files=[],names=[],saved={};
+      var chain=Promise.all(used.map(function(u){return blobB64(pending[u].blob).then(function(b){files.push({path:pending[u].path,b64:b})})})).then(function(){
+        ['bulletin','news','images','ministry'].forEach(function(k){if(!dirty[k])return;
+          var data=replaceTemp(state[k]);if(k==='news'){data.posts=data.posts.filter(function(p){return (p.title||'').trim()||(p.body||'').trim()||(p.images||[]).length});data.posts.forEach(function(p){delete p.home});data.posts.sort(function(a,b){return (b.created||0)-(a.created||0)})}if(k==='ministry')data.items=data.items.filter(function(it){return (it.images||[]).length});
+          files.push({path:'content/'+k+'.json',b64:b64enc(JSON.stringify(data,null,2)+'\n')});names.push(({bulletin:'주보',news:'교회소식',images:'사진',ministry:'엔터사역 현장'})[k]);saved[k]=data;
+        });
+        if(!files.length)return;
+        return commitFiles(files,(names.join('·')||'사진')+' 수정').then(function(){Object.keys(saved).forEach(function(k){state[k]=saved[k]})});
+      });
       chain.then(function(){
         dirty={news:false,bulletin:false,images:false,ministry:false};pending={};
         $('#saveBtn').disabled=true;$('#saveBtn').classList.remove('dirty');$('#busy').classList.remove('on');
         document.querySelectorAll('.changed').forEach(function(e){e.classList.remove('changed')});renderAll();
-        toast('게시했어요! 1~2분 뒤 홈페이지에 반영됩니다.',6000);
+        toast('게시했어요! 5분 안에 홈페이지에 반영됩니다.',6000);
       }).catch(function(e){$('#busy').classList.remove('on');toast('저장하지 못했어요: '+e.message+'<br>다시 로그인한 뒤 ‘게시’를 눌러 주세요.',8000);if(/credentials|401/i.test(e.message)){token='';sessionStorage.removeItem('ecToken');$('#loginBtn').textContent='로그인'}});
     };
     if(token)run(); else login().then(function(t){token=t;sessionStorage.setItem('ecToken',t);setLoggedIn();run()}).catch(function(e){toast('로그인하지 못했어요: '+e,6000)});

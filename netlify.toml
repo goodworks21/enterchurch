@@ -1,0 +1,4 @@
+# 관리자 화면에서 교회소식·사진만 바꾼 경우에는 사이트를 다시 배포하지 않습니다.
+# (그 내용은 홈페이지가 GitHub에서 바로 읽어 옵니다. 크레딧 절약)
+[build]
+  ignore = "[ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)content' ':(exclude)images/uploads'"

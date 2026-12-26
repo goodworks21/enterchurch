@@ -31,8 +31,16 @@
   }
 
   if(location.protocol==='file:')return;
+  var RAW='https://raw.githubusercontent.com/goodworks21/enterchurch/main/';
+  function fixUp(t){return t.split('"/images/uploads/').join('"'+RAW+'images/uploads/').split('"images/uploads/').join('"'+RAW+'images/uploads/')}
+  // 소식·사진은 GitHub에서 바로 읽어 와서, 사이트를 다시 배포하지 않아도 보이게 함
+  function load(name){
+    return fetch(RAW+'content/'+name+'.json?v='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()})
+      .catch(function(){return fetch('/content/'+name+'.json',{cache:'no-store'}).then(function(r){return r.text()})})
+      .then(function(t){return JSON.parse(fixUp(t))});
+  }
   var home=document.getElementById('homeNews'),list=document.getElementById('newsList');
-  if(home||list){fetch('/content/news.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  if(home||list){load('news').then(function(d){
     var ps=((d&&d.posts)||[]).filter(function(p){return (p.title||'').trim()||(p.body||'').trim()||pics(p).length});
     ps=ps.map(function(p,i){return {p:p,k:(typeof p.created==='number')?p.created:-i}}).sort(function(a,b){return b.k-a.k}).map(function(x){return x.p});
     if(home){home.innerHTML=ps.slice(0,3).map(function(p){return card(p,true)}).join('')}
@@ -42,7 +50,7 @@
   }).catch(function(){})}
 
   var gal=document.getElementById('ministryGal');
-  if(gal){fetch('/content/ministry.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  if(gal){load('ministry').then(function(d){
     var items=((d&&d.items)||[]).filter(function(it){return pics(it).length});
     if(!items.length)return;
     gal.innerHTML=items.map(function(it){var ps=pics(it);
@@ -50,12 +58,12 @@
     gal.querySelectorAll('figure').forEach(function(f,i){f.onclick=function(){openGallery(pics(items[i]),0,items[i].title)}});
   }).catch(function(){})}
 
-  fetch('/content/images.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(g){var m={};Object.keys(g||{}).forEach(function(k){var v=g[k];if(v&&typeof v==='object')Object.assign(m,v);else m[k]=v});
+  load('images').then(function(g){var m={};Object.keys(g||{}).forEach(function(k){var v=g[k];if(v&&typeof v==='object')Object.assign(m,v);else m[k]=v});
     document.querySelectorAll('img[data-slot]').forEach(function(el){var v=m[el.getAttribute('data-slot')];if(v){var u=img(v);if(el.getAttribute('src')!==u&&('/'+el.getAttribute('src'))!==u)el.src=u}});
   }).catch(function(){});
 
   var bf=document.getElementById('bulletinFront');
-  if(bf){fetch('/content/bulletin.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(b){
+  if(bf){load('bulletin').then(function(b){
     var bb=document.getElementById('bulletinBack'),lab=document.getElementById('bulletinDate');
     if(b.front){bf.querySelector('img').src=img(b.front);bf.href=img(b.front);bf.querySelector('img').alt=(b.date_label||'')+' 주보 앞면'}
     if(b.back){bb.querySelector('img').src=img(b.back);bb.href=img(b.back);bb.querySelector('img').alt=(b.date_label||'')+' 주보 뒷면'}
