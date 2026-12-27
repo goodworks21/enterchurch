@@ -1,7 +1,7 @@
 {
   "index": {
     "index_01": "images/photo01.jpg",
-    "index_02": "images/photo02.jpg",
+    "index_02": "https://raw.githubusercontent.com/goodworks21/enterchurch/main/images/uploads/1798379425080-0-2022.jpg",
     "index_03": "images/photo19.jpg",
     "index_04": "images/photo04.jpg",
     "index_05": "images/photo08.jpg",
@@ -20,7 +20,7 @@
     "sermon_01": "images/photo19.jpg"
   },
   "homechurch": {
-    "homechurch_01": "/images/uploads/1798291505256-0-20200612_223749.jpg",
+    "homechurch_01": "https://raw.githubusercontent.com/goodworks21/enterchurch/main/images/uploads/1798291505256-0-20200612_223749.jpg",
     "homechurch_02": "images/photo04.jpg",
     "homechurch_03": "images/photo21.jpg",
     "homechurch_04": "images/photo07.jpg"
@@ -37,7 +37,7 @@
   },
   "ministry": {
     "ministry_01": "images/photo10.jpg",
-    "ministry_02": "/images/uploads/1798291596110-0-1.jpg"
+    "ministry_02": "https://raw.githubusercontent.com/goodworks21/enterchurch/main/images/uploads/1798291596110-0-1.jpg"
   },
   "location": {
     "location_01": "images/photo17.jpg",
