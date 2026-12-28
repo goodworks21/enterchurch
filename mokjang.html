@@ -1,91 +1,87 @@
 <!DOCTYPE html>
+
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>목장공동체 | 엔터교회</title>
-<meta name="description" content="엔터테인먼트로 영혼을 구원하여 제자 삼는 교회">
-<link rel="icon" href="images/enterchurch-symbol.png">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="style.css">
+<meta content="엔터테인먼트로 영혼을 구원하여 제자 삼는 교회" name="description"/>
+<link href="images/enterchurch-symbol.png" rel="icon"/>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/>
 </head>
 <body>
-
 <header class="siteHeader darkHeader" id="siteHeader">
-  <a href="index.html" class="brand" aria-label="엔터교회 홈">
-    <img src="images/enterchurch-logo-color.png" alt="엔터교회" class="logoColor">
-    <img src="images/enterchurch-logo-white.png" alt="엔터교회" class="logoWhite">
-  </a>
-  <nav class="desktopNav" aria-label="주요 메뉴">
-    <a href="/about">교회소개</a>
-    <a href="/sermon">말씀</a>
-    <a href="/homechurch">가정교회</a>
-    <a href="/mokjang" class="active">목장공동체</a>
-    <a href="/news">교회소식</a>
-    <a href="/ministry">엔터사역</a>
-    <a href="/location">오시는 길</a>
-  </nav>
-  <div class="headerWrap"><a href="/news" class="headerAction">이번 주 주보</a></div>
-  <button class="menuToggle" id="menuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
-</header>
-<nav class="mobileNav" id="mobileNav" aria-label="모바일 메뉴">
-  <a href="/about">교회소개</a>
-  <a href="/sermon">말씀</a>
-  <a href="/homechurch">가정교회</a>
-  <a href="/mokjang" class="active">목장공동체</a>
-  <a href="/news">교회소식</a>
-  <a href="/ministry">엔터사역</a>
-  <a href="/location">오시는 길</a>
+<a aria-label="엔터교회 홈" class="brand" href="index.html">
+<img alt="엔터교회" class="logoColor" src="images/enterchurch-logo-color.png"/>
+<img alt="엔터교회" class="logoWhite" src="images/enterchurch-logo-white.png"/>
+</a>
+<nav aria-label="주요 메뉴" class="desktopNav">
+<a href="/about">교회소개</a>
+<a href="/sermon">말씀</a>
+<a href="/homechurch">가정교회</a>
+<a class="active" href="/mokjang">목장공동체</a>
+<a href="/news">교회소식</a>
+<a href="/ministry">엔터사역</a>
+<a href="/location">오시는 길</a>
 </nav>
-
+<div class="headerWrap"><a class="headerAction" href="/news">이번 주 주보</a></div>
+<button aria-expanded="false" aria-label="메뉴 열기" class="menuToggle" id="menuToggle" type="button"><span></span><span></span></button>
+</header>
+<nav aria-label="모바일 메뉴" class="mobileNav" id="mobileNav">
+<a href="/about">교회소개</a>
+<a href="/sermon">말씀</a>
+<a href="/homechurch">가정교회</a>
+<a class="active" href="/mokjang">목장공동체</a>
+<a href="/news">교회소식</a>
+<a href="/ministry">엔터사역</a>
+<a href="/location">오시는 길</a>
+</nav>
 <main>
-  <section class="pageHero">
-    <img data-slot="mokjang_01" class="fill" src="images/photo08.jpg" alt="목장공동체" style="object-position:center 40%">
-    <div class="pageShade"></div>
-    <div class="pageHeroCopy">
-      <p class="sectionKicker">MOKJANG COMMUNITY</p>
-      <h1>목장공동체</h1>
-      <p>함께 밥을 먹고, 함께 울고 웃으며, 서로의 삶과 믿음을 세워 가는 가족 공동체입니다.</p>
-    </div>
-  </section>
-  <section class="block tint">
-    <div class="blockInner split">
-      <div>
-        <p class="sectionKicker">FAMILY COMMUNITY</p>
-        <h2 style="font-size:clamp(36px,4.4vw,60px);line-height:1.14;letter-spacing:-.05em;margin-bottom:24px">가족은 함께 모여<br>밥을 먹습니다.</h2>
-        <p class="lead">손님에게는 차나 다과를 내지만, 가족은 함께 밥을 먹습니다. 각 목장은 일주일에 한 번 이상 목자 가정에 모여 식사하고 삶을 나눕니다. 또한 목장마다 선교지를 하나씩 품고 기도로 동역합니다.</p>
-      </div>
-      <div class="quote">“나는 그에게로 들어가서 그와 함께 먹고, 그는 나와 함께 먹을 것이다.”<small>요한계시록 3장 20절</small></div>
-    </div>
-  </section>
-
-  <section class="block light">
-    <div class="blockInner mokGrid">
-      <article class="mokCard"><figure><img data-slot="mokjang_02" class="fill" src="images/photo21.jpg" alt="블레싱 목장" loading="lazy"></figure><div class="mokBody"><small>PHILIPPINES</small><b>블레싱 목장</b><p>싱글 청년들의 목장입니다. 필리핀 두마게티 박성국·이선영 선교사님을 품고 기도합니다.</p></div></article>
-      <article class="mokCard"><figure><img data-slot="mokjang_03" class="fill" src="images/photo18.jpg" alt="예향 목장" loading="lazy"></figure><div class="mokBody"><small>PHILIPPINES</small><b>예향 목장</b><p>장년 여성들의 목장입니다. 필리핀 두마게티 박성국·이선영 선교사님을 품고 기도합니다.</p></div></article>
-      <article class="mokCard"><figure><img data-slot="mokjang_04" class="fill" src="images/photo22.jpg" alt="그레이스 목장" loading="lazy"></figure><div class="mokBody"><small>SOUTH AFRICA</small><b>그레이스 목장</b><p>기혼 장년들의 목장입니다. 남아프리카공화국 홍관호·성영한 선교사님을 품고 기도합니다.</p></div></article>
-      <article class="mokCard"><figure><img data-slot="mokjang_05" class="fill" src="images/photo09.jpg" alt="두마게티 목장" loading="lazy"></figure><div class="mokBody"><small>PHILIPPINES</small><b>두마게티 목장</b><p>청장년들의 목장입니다. 필리핀 두마게티 박성국·이선영 선교사님을 품고 기도합니다.</p></div></article>
-    </div>
-  </section>
+<section class="pageHero">
+<img alt="목장공동체" class="fill" data-slot="mokjang_01" src="images/photo08.jpg" style="object-position:center 40%"/>
+<div class="pageShade"></div>
+<div class="pageHeroCopy">
+<p class="sectionKicker" data-text="mokjang_t01">MOKJANG COMMUNITY</p>
+<h1 data-text="mokjang_t02">목장공동체</h1>
+<p data-text="mokjang_t03">함께 밥을 먹고, 함께 울고 웃으며, 서로의 삶과 믿음을 세워 가는 가족 공동체입니다.</p>
+</div>
+</section>
+<section class="block tint">
+<div class="blockInner split">
+<div>
+<p class="sectionKicker" data-text="mokjang_t04">FAMILY COMMUNITY</p>
+<h2 data-text="mokjang_t05" style="font-size:clamp(36px,4.4vw,60px);line-height:1.14;letter-spacing:-.05em;margin-bottom:24px">가족은 함께 모여<br/>밥을 먹습니다.</h2>
+<p class="lead" data-text="mokjang_t06">손님에게는 차나 다과를 내지만, 가족은 함께 밥을 먹습니다. 각 목장은 일주일에 한 번 이상 목자 가정에 모여 식사하고 삶을 나눕니다. 또한 목장마다 선교지를 하나씩 품고 기도로 동역합니다.</p>
+</div>
+<div class="quote" data-text="mokjang_t07">“나는 그에게로 들어가서 그와 함께 먹고, 그는 나와 함께 먹을 것이다.”<small>요한계시록 3장 20절</small></div>
+</div>
+</section>
+<section class="block light">
+<div class="blockInner mokGrid">
+<article class="mokCard"><figure><img alt="블레싱 목장" class="fill" data-slot="mokjang_02" loading="lazy" src="images/photo21.jpg"/></figure><div class="mokBody"><small data-text="mokjang_t08">PHILIPPINES</small><b data-text="mokjang_t09">블레싱 목장</b><p data-text="mokjang_t10">싱글 청년들의 목장입니다. 필리핀 두마게티 박성국·이선영 선교사님을 품고 기도합니다.</p></div></article>
+<article class="mokCard"><figure><img alt="예향 목장" class="fill" data-slot="mokjang_03" loading="lazy" src="images/photo18.jpg"/></figure><div class="mokBody"><small data-text="mokjang_t11">PHILIPPINES</small><b data-text="mokjang_t12">예향 목장</b><p data-text="mokjang_t13">장년 여성들의 목장입니다. 필리핀 두마게티 박성국·이선영 선교사님을 품고 기도합니다.</p></div></article>
+<article class="mokCard"><figure><img alt="그레이스 목장" class="fill" data-slot="mokjang_04" loading="lazy" src="images/photo22.jpg"/></figure><div class="mokBody"><small data-text="mokjang_t14">SOUTH AFRICA</small><b data-text="mokjang_t15">그레이스 목장</b><p data-text="mokjang_t16">기혼 장년들의 목장입니다. 남아프리카공화국 홍관호·성영한 선교사님을 품고 기도합니다.</p></div></article>
+<article class="mokCard"><figure><img alt="두마게티 목장" class="fill" data-slot="mokjang_05" loading="lazy" src="images/photo09.jpg"/></figure><div class="mokBody"><small data-text="mokjang_t17">PHILIPPINES</small><b data-text="mokjang_t18">두마게티 목장</b><p data-text="mokjang_t19">청장년들의 목장입니다. 필리핀 두마게티 박성국·이선영 선교사님을 품고 기도합니다.</p></div></article>
+</div>
+</section>
 </main>
-
 <footer class="footer">
-  <div class="footerTop">
-    <img src="images/enterchurch-logo-white.png" alt="엔터교회">
-    <div class="footerContact">
-      <p>엔터테인먼트로 영혼을 구원하여<br>제자 삼는 교회</p>
-      <a href="tel:07088238165">070-8823-8165</a>
-      <a href="mailto:heehee1786@naver.com">heehee1786@naver.com</a>
-    </div>
-  </div>
-  <div class="footerLinks">
-    <a href="https://www.instagram.com/enterchurch/" target="_blank" rel="noreferrer">Instagram</a>
-    <a href="https://www.youtube.com/@enterch" target="_blank" rel="noreferrer">YouTube</a>
-    <a href="https://www.facebook.com/profile.php?id=61592216696913" target="_blank" rel="noreferrer">Facebook</a>
-  </div>
-  <p class="copyright">© 2026 ENTERCHURCH. ALL RIGHTS RESERVED.</p>
+<div class="footerTop">
+<img alt="엔터교회" src="images/enterchurch-logo-white.png"/>
+<div class="footerContact">
+<p data-text="mokjang_t20">엔터테인먼트로 영혼을 구원하여<br/>제자 삼는 교회</p>
+<a data-text="mokjang_t21" href="tel:07088238165">070-8823-8165</a>
+<a data-text="mokjang_t22" href="mailto:heehee1786@naver.com">heehee1786@naver.com</a>
+</div>
+</div>
+<div class="footerLinks">
+<a data-text="mokjang_t23" href="https://www.instagram.com/enterchurch/" rel="noreferrer" target="_blank">Instagram</a>
+<a data-text="mokjang_t24" href="https://www.youtube.com/@enterch" rel="noreferrer" target="_blank">YouTube</a>
+<a data-text="mokjang_t25" href="https://www.facebook.com/profile.php?id=61592216696913" rel="noreferrer" target="_blank">Facebook</a>
+</div>
+<p class="copyright" data-text="mokjang_t26">© 2026 ENTERCHURCH. ALL RIGHTS RESERVED.</p>
 </footer>
-
 <script>
   const hd=document.getElementById('siteHeader'),tg=document.getElementById('menuToggle'),mn=document.getElementById('mobileNav');
   const onScroll=()=>hd.classList.toggle('scrolled',window.scrollY>40||mn.classList.contains('open'));

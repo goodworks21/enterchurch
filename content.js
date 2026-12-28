@@ -23,46 +23,6 @@
   }
   window.ecOpenGallery=openGallery;
 
-  /* ---- 본문 속 유튜브 주소는 영상으로, 다른 주소는 눌리는 링크로 (교회소식 페이지) ---- */
-  var YT=/(?:https?:\/\/)?(?:www\.|m\.)?(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^\s#]*?&)?v=|shorts\/|live\/|embed\/))([\w-]{11})(?![\w-])[\w\-?&=%.\/#]*/g;
-  function videos(p){
-    var out='';
-    String(p.body||'').replace(YT,function(u,id){
-      out+='<div class="ecVideo'+(/\/shorts\//.test(u)?' tall':'')+'"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="'+esc(p.title||'영상')+'" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
-      return u});
-    return out;
-  }
-  function bodyHtml(p){
-    var t=String(p.body||'').replace(YT,'').replace(/\n{3,}/g,'\n\n').trim();
-    return esc(t).replace(/https?:\/\/(?:(?!&quot;|&#39;|&lt;|&gt;)[!-~])+/g,function(u){return '<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+u+'</a>'});
-  }
-
-  /* ---- 교회소식 더보기 ---- */
-  var PAGE=6; // 처음에 보이는 소식 수이자, 더보기를 누를 때마다 늘어나는 수
-  function addMore(list){
-    var cards=[].slice.call(list.children),shown=PAGE;
-    if(cards.length<=PAGE)return;
-    var wrap=document.createElement('div');wrap.className='ecMore';
-    wrap.innerHTML='<button type="button" class="primaryButton"></button>';
-    var btn=wrap.firstChild;
-    function draw(){
-      cards.forEach(function(c,i){c.style.display=i<shown?'':'none'});
-      btn.textContent='더보기 ('+Math.min(shown,cards.length)+' / '+cards.length+')';
-      if(shown>=cards.length)wrap.style.display='none';
-    }
-    btn.onclick=function(){var first=cards[shown];shown+=PAGE;draw();if(first){first.tabIndex=-1;first.style.outline='none';first.focus({preventScroll:true})}};
-    list.parentNode.insertBefore(wrap,list.nextSibling);draw();
-  }
-  function addStyle(){
-    var st=document.createElement('style');
-    st.textContent='.ecMore{text-align:center;margin-top:40px}.ecMore button{border:0;cursor:pointer;font-family:inherit}'+
-      '.ecVideo{position:relative;width:100%;aspect-ratio:16/9;margin-top:16px;border-radius:12px;overflow:hidden;background:#000}'+
-      '.ecVideo.tall{aspect-ratio:9/16;max-width:280px;margin-left:auto;margin-right:auto}'+
-      '.ecVideo iframe{position:absolute;inset:0;width:100%;height:100%;border:0}'+
-      '#newsList .homeNoticeCard p a{color:var(--deep);text-decoration:underline;word-break:break-all}';
-    document.head.appendChild(st);
-  }
-
   function card(p,link){
     var ps=pics(p),pic='';
     if(ps.length==1)pic='<span class="noticeImg"><img src="'+esc(img(ps[0]))+'" alt="'+esc(p.title)+'" loading="lazy"></span>';
@@ -70,7 +30,7 @@
       '<button class="slBtn prev" type="button" aria-label="이전 사진">‹</button><button class="slBtn next" type="button" aria-label="다음 사진">›</button>'+
       '<em class="picCount">1 / '+ps.length+'</em></span>';
     var open=link?'<a href="/news" class="homeNoticeCard'+(pic?' hasImg':'')+'">':'<div class="homeNoticeCard'+(pic?' hasImg':'')+'">';
-    return open+pic+'<small>'+esc(p.date)+'</small><b>'+esc(p.title)+'</b><p>'+(link?esc(p.body):bodyHtml(p))+'</p>'+(link?'':videos(p))+(link?'<i>↗</i></a>':'</div>');
+    return open+pic+'<small>'+esc(p.date)+'</small><b>'+esc(p.title)+'</b><p>'+esc(p.body)+'</p>'+(link?'<i>↗</i></a>':'</div>');
   }
 
   /* ---- 소식 카드 안 사진 넘기기 ---- */
@@ -103,7 +63,7 @@
     ps=ps.map(function(p,i){return {p:p,k:(typeof p.created==='number')?p.created:-i}}).sort(function(a,b){return b.k-a.k}).map(function(x){return x.p});
     if(home){var hp=ps.slice(0,3);home.innerHTML=hp.map(function(p){return card(p,true)}).join('');initSliders(home,hp,false)}
     if(list){list.innerHTML=ps.map(function(p){return card(p,false)}).join('');
-      initSliders(list,ps,true);addStyle();addMore(list);
+      initSliders(list,ps,true);
     }
   }).catch(function(){})}
 
@@ -128,4 +88,36 @@
     var big=document.getElementById('bulletinBig');if(big&&b.front)big.href=img(b.front);
     if(lab&&b.date_label)lab.textContent=b.date_label+' 주보에서 정리했습니다.';
   }).catch(function(){})}
+  /* ---- 페이지 글 (관리자 화면에서 고친 글) ---- */
+  var EDIT=window.name==='ecEdit'&&window.parent!==window;
+  var OK={BR:1,B:1,STRONG:1,EM:1,I:1};
+  function clean(h){var d=document.createElement('div');d.innerHTML=String(h==null?'':h);
+    (function walk(n){[].slice.call(n.childNodes).forEach(function(c){
+      if(c.nodeType===1){walk(c);
+        if(c.tagName==='DIV'||c.tagName==='P'){if(c.previousSibling)c.parentNode.insertBefore(document.createElement('br'),c)}
+        if(!OK[c.tagName]){while(c.firstChild)c.parentNode.insertBefore(c.firstChild,c);c.parentNode.removeChild(c)}
+        else [].slice.call(c.attributes).forEach(function(a){c.removeAttribute(a.name)});
+      }else if(c.nodeType!==3)c.parentNode.removeChild(c);
+    })})(d);
+    return d.innerHTML.replace(/(<br>)+$/,'');}
+  function applyTexts(t){var m={};Object.keys(t||{}).forEach(function(g){var v=t[g];if(v&&typeof v==='object')Object.assign(m,v)});
+    document.querySelectorAll('[data-text]').forEach(function(el){var v=m[el.getAttribute('data-text')];if(typeof v==='string')el.innerHTML=clean(v)})}
+  if(!EDIT)load('texts').then(applyTexts).catch(function(){});
+  else{
+    var st=document.createElement('style');
+    st.textContent='[data-text]{outline:1px dashed #00aeef99;outline-offset:3px;cursor:text;border-radius:3px}[data-text]:hover{background:#00aeef14}[data-text]:focus{outline:2px solid #00aeef;background:#00aeef1f}[data-text].ecChanged{outline:2px solid #ff9f1c}';
+    document.head.appendChild(st);
+    document.addEventListener('click',function(e){if(e.target.closest('a'))e.preventDefault()},true);
+    window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||e.data.type!=='ecTexts')return;
+      applyTexts(e.data.texts);var changed=e.data.changed||{};
+      document.querySelectorAll('[data-text]').forEach(function(el){var k=el.getAttribute('data-text');
+        el.contentEditable='true';el.spellcheck=false;if(changed[k])el.classList.add('ecChanged');
+        if(el.ecBound)return;el.ecBound=1;
+        el.addEventListener('input',function(){el.classList.add('ecChanged');parent.postMessage({type:'ecText',key:k,html:clean(el.innerHTML)},location.origin)});
+        el.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();document.execCommand('insertLineBreak')}});
+        el.addEventListener('paste',function(ev){ev.preventDefault();document.execCommand('insertText',false,(ev.clipboardData||window.clipboardData).getData('text/plain'))});
+      });
+    });
+    parent.postMessage({type:'ecReady'},location.origin);
+  }
 })();

@@ -1,123 +1,117 @@
 <!DOCTYPE html>
+
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>가정교회 | 엔터교회</title>
-<meta name="description" content="엔터테인먼트로 영혼을 구원하여 제자 삼는 교회">
-<link rel="icon" href="images/enterchurch-symbol.png">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="style.css">
+<meta content="엔터테인먼트로 영혼을 구원하여 제자 삼는 교회" name="description"/>
+<link href="images/enterchurch-symbol.png" rel="icon"/>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/>
 </head>
 <body>
-
 <header class="siteHeader darkHeader" id="siteHeader">
-  <a href="index.html" class="brand" aria-label="엔터교회 홈">
-    <img src="images/enterchurch-logo-color.png" alt="엔터교회" class="logoColor">
-    <img src="images/enterchurch-logo-white.png" alt="엔터교회" class="logoWhite">
-  </a>
-  <nav class="desktopNav" aria-label="주요 메뉴">
-    <a href="/about">교회소개</a>
-    <a href="/sermon">말씀</a>
-    <a href="/homechurch" class="active">가정교회</a>
-    <a href="/mokjang">목장공동체</a>
-    <a href="/news">교회소식</a>
-    <a href="/ministry">엔터사역</a>
-    <a href="/location">오시는 길</a>
-  </nav>
-  <div class="headerWrap"><a href="/news" class="headerAction">이번 주 주보</a></div>
-  <button class="menuToggle" id="menuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
-</header>
-<nav class="mobileNav" id="mobileNav" aria-label="모바일 메뉴">
-  <a href="/about">교회소개</a>
-  <a href="/sermon">말씀</a>
-  <a href="/homechurch" class="active">가정교회</a>
-  <a href="/mokjang">목장공동체</a>
-  <a href="/news">교회소식</a>
-  <a href="/ministry">엔터사역</a>
-  <a href="/location">오시는 길</a>
+<a aria-label="엔터교회 홈" class="brand" href="index.html">
+<img alt="엔터교회" class="logoColor" src="images/enterchurch-logo-color.png"/>
+<img alt="엔터교회" class="logoWhite" src="images/enterchurch-logo-white.png"/>
+</a>
+<nav aria-label="주요 메뉴" class="desktopNav">
+<a href="/about">교회소개</a>
+<a href="/sermon">말씀</a>
+<a class="active" href="/homechurch">가정교회</a>
+<a href="/mokjang">목장공동체</a>
+<a href="/news">교회소식</a>
+<a href="/ministry">엔터사역</a>
+<a href="/location">오시는 길</a>
 </nav>
-
+<div class="headerWrap"><a class="headerAction" href="/news">이번 주 주보</a></div>
+<button aria-expanded="false" aria-label="메뉴 열기" class="menuToggle" id="menuToggle" type="button"><span></span><span></span></button>
+</header>
+<nav aria-label="모바일 메뉴" class="mobileNav" id="mobileNav">
+<a href="/about">교회소개</a>
+<a href="/sermon">말씀</a>
+<a class="active" href="/homechurch">가정교회</a>
+<a href="/mokjang">목장공동체</a>
+<a href="/news">교회소식</a>
+<a href="/ministry">엔터사역</a>
+<a href="/location">오시는 길</a>
+</nav>
 <main>
-  <section class="pageHero">
-    <img data-slot="homechurch_01" class="fill" src="images/photo04.jpg" alt="가정교회" style="object-position:center">
-    <div class="pageShade"></div>
-    <div class="pageHeroCopy">
-      <p class="sectionKicker">HOUSE CHURCH</p>
-      <h1>가정교회</h1>
-      <p>가정에서 함께 먹고 삶을 나누며, 주일에는 모든 목장이 한 공동체로 모여 예배합니다.</p>
-    </div>
-  </section>
-  <section class="block tint">
-    <div class="blockInner split">
-      <div>
-        <p class="sectionKicker">WHAT IS HOUSE CHURCH?</p>
-        <h2 style="font-size:clamp(36px,4.4vw,60px);line-height:1.14;letter-spacing:-.05em;margin-bottom:24px">가정교회란?</h2>
-        <p class="lead" style="margin-bottom:30px">초대교회는 가정에서 모이는 가족 공동체였습니다. 가정교회는 그 모습을 따라 평일 하루 가정에서 함께 밥을 먹고, 삶을 나누고 서로를 위해 기도합니다. 그리고 주일에 모든 목장이 함께 모여 주일 연합 예배를 드립니다.</p>
-        <a href="https://housechurchministries.org/html/main/main.php" target="_blank" rel="noreferrer" class="primaryButton">가정교회 더 알아보기</a>
-      </div>
-      <div class="quote">가정에서 모이는<br>작은 교회</div>
-    </div>
-    <div class="blockInner photoMosaic">
-      <figure class="big"><img data-slot="homechurch_02" class="fill" src="images/photo04.jpg" alt="삶을 나누는 공동체" loading="lazy" style="object-position:center 40%"><figcaption>삶을 나누는 공동체</figcaption></figure>
-      <figure><img data-slot="homechurch_03" class="fill" src="images/photo21.jpg" alt="함께 자라는 믿음의 가족" loading="lazy"><figcaption>함께 자라는 믿음의 가족</figcaption></figure>
-      <figure><img data-slot="homechurch_04" class="fill" src="images/photo07.jpg" alt="서로를 환대하는 가족" loading="lazy" style="object-position:30% center"><figcaption>서로를 환대하는 가족</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="block dark">
-    <div class="blockInner">
-      <div class="sectionHead" style="margin-bottom:70px"><div><p class="sectionKicker lightKicker">THREE PILLARS</p><h2>가정교회의 세 축</h2></div><p style="color:#ffffff80;font-size:14px">목장모임, 주일연합예배, 삶공부를 중심으로 움직입니다.</p></div>
-      <div class="numList glass">
-        <div class="numItem"><small>01</small><b>목장모임</b><p>가정에서 함께 식사하고 삶을 나누며 서로를 위해 기도합니다.</p></div>
-        <div class="numItem"><small>02</small><b>주일연합예배</b><p>모든 목장이 함께 모여 하나님을 예배하고 말씀으로 하나 됩니다.</p></div>
-        <div class="numItem"><small>03</small><b>삶공부</b><p>성경을 배우고 믿음을 체계화하며 삶의 변화를 훈련합니다.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block history">
-    <div class="blockInner">
-      <div class="sectionHead" style="margin-bottom:60px;align-items:flex-start"><div><p class="sectionKicker">LIFE STUDY</p><h2>가정교회 삶공부</h2></div><p style="color:var(--muted);font-size:14px;line-height:2;max-width:400px;margin-top:20px">목장을 통해 사랑을 실천하고, 삶공부를 통해 믿음을 배우며 삶의 변화를 훈련합니다.</p></div>
-      <div class="lifeCards">
-        <div class="lifeCard"><small>기초과정 · 13주</small><b>생명의 삶</b><p>기독교와 하나님, 예수님에 대한 여러 궁금증에 답하며 믿음의 기초를 정립하고 체계화하는 과정입니다.</p></div>
-        <div class="lifeCard"><small>성장과정</small><b>새로운 삶 · 확신의 삶 · 경건의 삶</b><p>구원의 확신을 견고히 하고 옛 습관에서 돌이켜, 그리스도인다운 새로운 습관과 성품을 훈련합니다.</p></div>
-        <div class="lifeCard"><small>성숙과정 · 13주</small><b>하나님을 경험하는 삶</b><p>하나님의 음성과 뜻을 분별하고 하나님의 사역에 동참하여, 맡겨진 소명을 이루도록 돕는 과정입니다.</p></div>
-        <div class="lifeCard"><small>필요에 따른 과정</small><b>다양한 삶공부</b><p>말씀의 삶, 부부의 삶, 커플의 삶, 목자목녀의 삶, 기도의 삶 등 성도의 상황과 필요에 맞춰 함께 배웁니다.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block light">
-    <div class="blockInner">
-      <div class="sectionHead" style="margin-bottom:60px"><div><p class="sectionKicker">FOUR FOUNDATIONS</p><h2>가정교회의 네 기둥</h2></div><p style="color:var(--muted);font-size:14px">성경이 말하는 교회의 목적과 제자 양육의 원리를 따라 공동체를 세웁니다.</p></div>
-      <div class="pillarCards">
-        <div class="pillarCard"><small>01</small><b>교회의 존재 목적</b><p>영혼을 구원하여 제자로 만듭니다.<br>(마태복음 28:19–20)</p></div>
-        <div class="pillarCard"><small>02</small><b>제자 양육 방법</b><p>말로만 가르치지 않고 삶으로 보여 주며 가르칩니다.<br>(마가복음 3:14–15)</p></div>
-        <div class="pillarCard"><small>03</small><b>사역 분담 원칙</b><p>목사와 성도가 말씀에 따라 각자의 역할을 나누어 섬깁니다.<br>(에베소서 4:11–12)</p></div>
-        <div class="pillarCard"><small>04</small><b>섬기는 리더십</b><p>다른 사람을 성공시켜 주기 위해 리더십을 발휘합니다.<br>(마태복음 20:27–28)</p></div>
-      </div>
-    </div>
-  </section>
+<section class="pageHero">
+<img alt="가정교회" class="fill" data-slot="homechurch_01" src="images/photo04.jpg" style="object-position:center"/>
+<div class="pageShade"></div>
+<div class="pageHeroCopy">
+<p class="sectionKicker" data-text="homechurch_t01">HOUSE CHURCH</p>
+<h1 data-text="homechurch_t02">가정교회</h1>
+<p data-text="homechurch_t03">가정에서 함께 먹고 삶을 나누며, 주일에는 모든 목장이 한 공동체로 모여 예배합니다.</p>
+</div>
+</section>
+<section class="block tint">
+<div class="blockInner split">
+<div>
+<p class="sectionKicker" data-text="homechurch_t04">WHAT IS HOUSE CHURCH?</p>
+<h2 data-text="homechurch_t05" style="font-size:clamp(36px,4.4vw,60px);line-height:1.14;letter-spacing:-.05em;margin-bottom:24px">가정교회란?</h2>
+<p class="lead" data-text="homechurch_t06" style="margin-bottom:30px">초대교회는 가정에서 모이는 가족 공동체였습니다. 가정교회는 그 모습을 따라 평일 하루 가정에서 함께 밥을 먹고, 삶을 나누고 서로를 위해 기도합니다. 그리고 주일에 모든 목장이 함께 모여 주일 연합 예배를 드립니다.</p>
+<a class="primaryButton" data-text="homechurch_t07" href="https://housechurchministries.org/html/main/main.php" rel="noreferrer" target="_blank">가정교회 더 알아보기</a>
+</div>
+<div class="quote" data-text="homechurch_t08">가정에서 모이는<br/>작은 교회</div>
+</div>
+<div class="blockInner photoMosaic">
+<figure class="big"><img alt="삶을 나누는 공동체" class="fill" data-slot="homechurch_02" loading="lazy" src="images/photo04.jpg" style="object-position:center 40%"/><figcaption data-text="homechurch_t09">삶을 나누는 공동체</figcaption></figure>
+<figure><img alt="함께 자라는 믿음의 가족" class="fill" data-slot="homechurch_03" loading="lazy" src="images/photo21.jpg"/><figcaption data-text="homechurch_t10">함께 자라는 믿음의 가족</figcaption></figure>
+<figure><img alt="서로를 환대하는 가족" class="fill" data-slot="homechurch_04" loading="lazy" src="images/photo07.jpg" style="object-position:30% center"/><figcaption data-text="homechurch_t11">서로를 환대하는 가족</figcaption></figure>
+</div>
+</section>
+<section class="block dark">
+<div class="blockInner">
+<div class="sectionHead" style="margin-bottom:70px"><div><p class="sectionKicker lightKicker" data-text="homechurch_t12">THREE PILLARS</p><h2 data-text="homechurch_t13">가정교회의 세 축</h2></div><p data-text="homechurch_t14" style="color:#ffffff80;font-size:14px">목장모임, 주일연합예배, 삶공부를 중심으로 움직입니다.</p></div>
+<div class="numList glass">
+<div class="numItem"><small data-text="homechurch_t15">01</small><b data-text="homechurch_t16">목장모임</b><p data-text="homechurch_t17">가정에서 함께 식사하고 삶을 나누며 서로를 위해 기도합니다.</p></div>
+<div class="numItem"><small data-text="homechurch_t18">02</small><b data-text="homechurch_t19">주일연합예배</b><p data-text="homechurch_t20">모든 목장이 함께 모여 하나님을 예배하고 말씀으로 하나 됩니다.</p></div>
+<div class="numItem"><small data-text="homechurch_t21">03</small><b data-text="homechurch_t22">삶공부</b><p data-text="homechurch_t23">성경을 배우고 믿음을 체계화하며 삶의 변화를 훈련합니다.</p></div>
+</div>
+</div>
+</section>
+<section class="block history">
+<div class="blockInner">
+<div class="sectionHead" style="margin-bottom:60px;align-items:flex-start"><div><p class="sectionKicker" data-text="homechurch_t24">LIFE STUDY</p><h2 data-text="homechurch_t25">가정교회 삶공부</h2></div><p data-text="homechurch_t26" style="color:var(--muted);font-size:14px;line-height:2;max-width:400px;margin-top:20px">목장을 통해 사랑을 실천하고, 삶공부를 통해 믿음을 배우며 삶의 변화를 훈련합니다.</p></div>
+<div class="lifeCards">
+<div class="lifeCard"><small data-text="homechurch_t27">기초과정 · 13주</small><b data-text="homechurch_t28">생명의 삶</b><p data-text="homechurch_t29">기독교와 하나님, 예수님에 대한 여러 궁금증에 답하며 믿음의 기초를 정립하고 체계화하는 과정입니다.</p></div>
+<div class="lifeCard"><small data-text="homechurch_t30">성장과정</small><b data-text="homechurch_t31">새로운 삶 · 확신의 삶 · 경건의 삶</b><p data-text="homechurch_t32">구원의 확신을 견고히 하고 옛 습관에서 돌이켜, 그리스도인다운 새로운 습관과 성품을 훈련합니다.</p></div>
+<div class="lifeCard"><small data-text="homechurch_t33">성숙과정 · 13주</small><b data-text="homechurch_t34">하나님을 경험하는 삶</b><p data-text="homechurch_t35">하나님의 음성과 뜻을 분별하고 하나님의 사역에 동참하여, 맡겨진 소명을 이루도록 돕는 과정입니다.</p></div>
+<div class="lifeCard"><small data-text="homechurch_t36">필요에 따른 과정</small><b data-text="homechurch_t37">다양한 삶공부</b><p data-text="homechurch_t38">말씀의 삶, 부부의 삶, 커플의 삶, 목자목녀의 삶, 기도의 삶 등 성도의 상황과 필요에 맞춰 함께 배웁니다.</p></div>
+</div>
+</div>
+</section>
+<section class="block light">
+<div class="blockInner">
+<div class="sectionHead" style="margin-bottom:60px"><div><p class="sectionKicker" data-text="homechurch_t39">FOUR FOUNDATIONS</p><h2 data-text="homechurch_t40">가정교회의 네 기둥</h2></div><p data-text="homechurch_t41" style="color:var(--muted);font-size:14px">성경이 말하는 교회의 목적과 제자 양육의 원리를 따라 공동체를 세웁니다.</p></div>
+<div class="pillarCards">
+<div class="pillarCard"><small data-text="homechurch_t42">01</small><b data-text="homechurch_t43">교회의 존재 목적</b><p data-text="homechurch_t44">영혼을 구원하여 제자로 만듭니다.<br/>(마태복음 28:19–20)</p></div>
+<div class="pillarCard"><small data-text="homechurch_t45">02</small><b data-text="homechurch_t46">제자 양육 방법</b><p data-text="homechurch_t47">말로만 가르치지 않고 삶으로 보여 주며 가르칩니다.<br/>(마가복음 3:14–15)</p></div>
+<div class="pillarCard"><small data-text="homechurch_t48">03</small><b data-text="homechurch_t49">사역 분담 원칙</b><p data-text="homechurch_t50">목사와 성도가 말씀에 따라 각자의 역할을 나누어 섬깁니다.<br/>(에베소서 4:11–12)</p></div>
+<div class="pillarCard"><small data-text="homechurch_t51">04</small><b data-text="homechurch_t52">섬기는 리더십</b><p data-text="homechurch_t53">다른 사람을 성공시켜 주기 위해 리더십을 발휘합니다.<br/>(마태복음 20:27–28)</p></div>
+</div>
+</div>
+</section>
 </main>
-
 <footer class="footer">
-  <div class="footerTop">
-    <img src="images/enterchurch-logo-white.png" alt="엔터교회">
-    <div class="footerContact">
-      <p>엔터테인먼트로 영혼을 구원하여<br>제자 삼는 교회</p>
-      <a href="tel:07088238165">070-8823-8165</a>
-      <a href="mailto:heehee1786@naver.com">heehee1786@naver.com</a>
-    </div>
-  </div>
-  <div class="footerLinks">
-    <a href="https://www.instagram.com/enterchurch/" target="_blank" rel="noreferrer">Instagram</a>
-    <a href="https://www.youtube.com/@enterch" target="_blank" rel="noreferrer">YouTube</a>
-    <a href="https://www.facebook.com/profile.php?id=61592216696913" target="_blank" rel="noreferrer">Facebook</a>
-  </div>
-  <p class="copyright">© 2026 ENTERCHURCH. ALL RIGHTS RESERVED.</p>
+<div class="footerTop">
+<img alt="엔터교회" src="images/enterchurch-logo-white.png"/>
+<div class="footerContact">
+<p data-text="homechurch_t54">엔터테인먼트로 영혼을 구원하여<br/>제자 삼는 교회</p>
+<a data-text="homechurch_t55" href="tel:07088238165">070-8823-8165</a>
+<a data-text="homechurch_t56" href="mailto:heehee1786@naver.com">heehee1786@naver.com</a>
+</div>
+</div>
+<div class="footerLinks">
+<a data-text="homechurch_t57" href="https://www.instagram.com/enterchurch/" rel="noreferrer" target="_blank">Instagram</a>
+<a data-text="homechurch_t58" href="https://www.youtube.com/@enterch" rel="noreferrer" target="_blank">YouTube</a>
+<a data-text="homechurch_t59" href="https://www.facebook.com/profile.php?id=61592216696913" rel="noreferrer" target="_blank">Facebook</a>
+</div>
+<p class="copyright" data-text="homechurch_t60">© 2026 ENTERCHURCH. ALL RIGHTS RESERVED.</p>
 </footer>
-
 <script>
   const hd=document.getElementById('siteHeader'),tg=document.getElementById('menuToggle'),mn=document.getElementById('mobileNav');
   const onScroll=()=>hd.classList.toggle('scrolled',window.scrollY>40||mn.classList.contains('open'));

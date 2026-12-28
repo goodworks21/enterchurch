@@ -1,88 +1,85 @@
 <!DOCTYPE html>
+
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>오시는 길 | 엔터교회</title>
-<meta name="description" content="엔터테인먼트로 영혼을 구원하여 제자 삼는 교회">
-<link rel="icon" href="images/enterchurch-symbol.png">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="style.css">
+<meta content="엔터테인먼트로 영혼을 구원하여 제자 삼는 교회" name="description"/>
+<link href="images/enterchurch-symbol.png" rel="icon"/>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/>
 </head>
 <body>
-
 <header class="siteHeader darkHeader" id="siteHeader">
-  <a href="index.html" class="brand" aria-label="엔터교회 홈">
-    <img src="images/enterchurch-logo-color.png" alt="엔터교회" class="logoColor">
-    <img src="images/enterchurch-logo-white.png" alt="엔터교회" class="logoWhite">
-  </a>
-  <nav class="desktopNav" aria-label="주요 메뉴">
-    <a href="/about">교회소개</a>
-    <a href="/sermon">말씀</a>
-    <a href="/homechurch">가정교회</a>
-    <a href="/mokjang">목장공동체</a>
-    <a href="/news">교회소식</a>
-    <a href="/ministry">엔터사역</a>
-    <a href="/location" class="active">오시는 길</a>
-  </nav>
-  <div class="headerWrap"><a href="/news" class="headerAction">이번 주 주보</a></div>
-  <button class="menuToggle" id="menuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
-</header>
-<nav class="mobileNav" id="mobileNav" aria-label="모바일 메뉴">
-  <a href="/about">교회소개</a>
-  <a href="/sermon">말씀</a>
-  <a href="/homechurch">가정교회</a>
-  <a href="/mokjang">목장공동체</a>
-  <a href="/news">교회소식</a>
-  <a href="/ministry">엔터사역</a>
-  <a href="/location" class="active">오시는 길</a>
+<a aria-label="엔터교회 홈" class="brand" href="index.html">
+<img alt="엔터교회" class="logoColor" src="images/enterchurch-logo-color.png"/>
+<img alt="엔터교회" class="logoWhite" src="images/enterchurch-logo-white.png"/>
+</a>
+<nav aria-label="주요 메뉴" class="desktopNav">
+<a href="/about">교회소개</a>
+<a href="/sermon">말씀</a>
+<a href="/homechurch">가정교회</a>
+<a href="/mokjang">목장공동체</a>
+<a href="/news">교회소식</a>
+<a href="/ministry">엔터사역</a>
+<a class="active" href="/location">오시는 길</a>
 </nav>
-
+<div class="headerWrap"><a class="headerAction" href="/news">이번 주 주보</a></div>
+<button aria-expanded="false" aria-label="메뉴 열기" class="menuToggle" id="menuToggle" type="button"><span></span><span></span></button>
+</header>
+<nav aria-label="모바일 메뉴" class="mobileNav" id="mobileNav">
+<a href="/about">교회소개</a>
+<a href="/sermon">말씀</a>
+<a href="/homechurch">가정교회</a>
+<a href="/mokjang">목장공동체</a>
+<a href="/news">교회소식</a>
+<a href="/ministry">엔터사역</a>
+<a class="active" href="/location">오시는 길</a>
+</nav>
 <main>
-  <section class="pageHero">
-    <img data-slot="location_01" class="fill" src="images/photo17.jpg" alt="오시는 길" style="object-position:center">
-    <div class="pageShade"></div>
-    <div class="pageHeroCopy">
-      <p class="sectionKicker">VISIT US</p>
-      <h1>오시는 길</h1>
-      <p>서울특별시 서대문구 신촌역로 27, 신촌아리움 지층 엔터교회</p>
-    </div>
-  </section>
-  <section class="block tint">
-    <div class="blockInner split">
-      <div>
-        <p class="sectionKicker">WELCOME</p>
-        <h2 style="font-size:clamp(36px,4.4vw,60px);line-height:1.14;letter-spacing:-.05em;margin-bottom:22px">예배 장소 안내</h2>
-        <p class="lead">주일예배는 오전 11시에 드립니다. 처음 오시는 분도 부담 없이 함께하실 수 있습니다.</p>
-        <ul class="infoList">
-          <li><span>주소</span>서울특별시 서대문구 신촌역로 27, 신촌아리움 지층</li>
-          <li><span>전화</span><a href="tel:07088238165">070-8823-8165</a></li>
-          <li><span>이메일</span><a href="mailto:heehee1786@naver.com">heehee1786@naver.com</a></li>
-        </ul>
-        <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%8B%A0%EC%B4%8C%EC%97%AD%EB%A1%9C%2027" target="_blank" rel="noreferrer" class="primaryButton">네이버 지도에서 보기 ↗</a>
-      </div>
-      <div class="wideImg" style="aspect-ratio:1/1"><img data-slot="location_02" class="fill" src="images/location-map.jpg" alt="엔터교회 오시는 길 약도 - 신촌역 1번 출구 앞 신촌아리움" loading="lazy"></div>
-    </div>
-  </section>
+<section class="pageHero">
+<img alt="오시는 길" class="fill" data-slot="location_01" src="images/photo17.jpg" style="object-position:center"/>
+<div class="pageShade"></div>
+<div class="pageHeroCopy">
+<p class="sectionKicker" data-text="location_t01">VISIT US</p>
+<h1 data-text="location_t02">오시는 길</h1>
+<p data-text="location_t03">서울특별시 서대문구 신촌역로 27, 신촌아리움 지층 엔터교회</p>
+</div>
+</section>
+<section class="block tint">
+<div class="blockInner split">
+<div>
+<p class="sectionKicker" data-text="location_t04">WELCOME</p>
+<h2 data-text="location_t05" style="font-size:clamp(36px,4.4vw,60px);line-height:1.14;letter-spacing:-.05em;margin-bottom:22px">예배 장소 안내</h2>
+<p class="lead" data-text="location_t06">주일예배는 오전 11시에 드립니다. 처음 오시는 분도 부담 없이 함께하실 수 있습니다.</p>
+<ul class="infoList">
+<li data-text="location_t07"><span>주소</span>서울특별시 서대문구 신촌역로 27, 신촌아리움 지층</li>
+<li><span data-text="location_t08">전화</span><a data-text="location_t09" href="tel:07088238165">070-8823-8165</a></li>
+<li><span data-text="location_t10">이메일</span><a data-text="location_t11" href="mailto:heehee1786@naver.com">heehee1786@naver.com</a></li>
+</ul>
+<a class="primaryButton" data-text="location_t12" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EC%8B%A0%EC%B4%8C%EC%97%AD%EB%A1%9C%2027" rel="noreferrer" target="_blank">네이버 지도에서 보기 ↗</a>
+</div>
+<div class="wideImg" style="aspect-ratio:1/1"><img alt="엔터교회 오시는 길 약도 - 신촌역 1번 출구 앞 신촌아리움" class="fill" data-slot="location_02" loading="lazy" src="images/location-map.jpg"/></div>
+</div>
+</section>
 </main>
-
 <footer class="footer">
-  <div class="footerTop">
-    <img src="images/enterchurch-logo-white.png" alt="엔터교회">
-    <div class="footerContact">
-      <p>엔터테인먼트로 영혼을 구원하여<br>제자 삼는 교회</p>
-      <a href="tel:07088238165">070-8823-8165</a>
-      <a href="mailto:heehee1786@naver.com">heehee1786@naver.com</a>
-    </div>
-  </div>
-  <div class="footerLinks">
-    <a href="https://www.instagram.com/enterchurch/" target="_blank" rel="noreferrer">Instagram</a>
-    <a href="https://www.youtube.com/@enterch" target="_blank" rel="noreferrer">YouTube</a>
-    <a href="https://www.facebook.com/profile.php?id=61592216696913" target="_blank" rel="noreferrer">Facebook</a>
-  </div>
-  <p class="copyright">© 2026 ENTERCHURCH. ALL RIGHTS RESERVED.</p>
+<div class="footerTop">
+<img alt="엔터교회" src="images/enterchurch-logo-white.png"/>
+<div class="footerContact">
+<p data-text="location_t13">엔터테인먼트로 영혼을 구원하여<br/>제자 삼는 교회</p>
+<a data-text="location_t14" href="tel:07088238165">070-8823-8165</a>
+<a data-text="location_t15" href="mailto:heehee1786@naver.com">heehee1786@naver.com</a>
+</div>
+</div>
+<div class="footerLinks">
+<a data-text="location_t16" href="https://www.instagram.com/enterchurch/" rel="noreferrer" target="_blank">Instagram</a>
+<a data-text="location_t17" href="https://www.youtube.com/@enterch" rel="noreferrer" target="_blank">YouTube</a>
+<a data-text="location_t18" href="https://www.facebook.com/profile.php?id=61592216696913" rel="noreferrer" target="_blank">Facebook</a>
+</div>
+<p class="copyright" data-text="location_t19">© 2026 ENTERCHURCH. ALL RIGHTS RESERVED.</p>
 </footer>
-
 <script>
   const hd=document.getElementById('siteHeader'),tg=document.getElementById('menuToggle'),mn=document.getElementById('mobileNav');
   const onScroll=()=>hd.classList.toggle('scrolled',window.scrollY>40||mn.classList.contains('open'));
