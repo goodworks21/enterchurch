@@ -1,0 +1,16 @@
+{
+  "name": "엔터교회",
+  "short_name": "엔터교회",
+  "description": "엔터테인먼트로 영혼을 구원하여 제자 삼는 교회",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#00aeef",
+  "lang": "ko",
+  "icons": [
+    {"src": "/images/app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/images/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/images/app-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

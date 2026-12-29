@@ -9,6 +9,13 @@
 <link href="images/enterchurch-symbol.png" rel="icon"/>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet"/>
 <link href="style.css" rel="stylesheet"/>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<meta name="theme-color" content="#00aeef">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="엔터교회">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
 <header class="siteHeader darkHeader" id="siteHeader">
@@ -119,5 +126,6 @@
   tg.addEventListener('click',()=>{const o=mn.classList.toggle('open');tg.classList.toggle('open',o);tg.setAttribute('aria-expanded',o);onScroll();});
 </script>
 <script src="/content.js"></script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});</script>
 </body>
 </html>
