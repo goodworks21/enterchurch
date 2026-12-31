@@ -62,8 +62,26 @@
     var ps=((d&&d.posts)||[]).filter(function(p){return (p.title||'').trim()||(p.body||'').trim()||pics(p).length});
     ps=ps.map(function(p,i){return {p:p,k:(typeof p.created==='number')?p.created:-i}}).sort(function(a,b){return b.k-a.k}).map(function(x){return x.p});
     if(home){var hp=ps.slice(0,3);home.innerHTML=hp.map(function(p){return card(p,true)}).join('');initSliders(home,hp,false)}
-    if(list){list.innerHTML=ps.map(function(p){return card(p,false)}).join('');
-      initSliders(list,ps,true);
+    if(list){
+      var PER=8,pages=Math.max(1,Math.ceil(ps.length/PER));
+      var pager=document.getElementById('newsPager');
+      if(!pager){pager=document.createElement('nav');pager.id='newsPager';pager.className='pager';pager.setAttribute('aria-label','교회소식 페이지');list.parentNode.insertBefore(pager,list.nextSibling)}
+      function pageFromHash(){var m=/page-(\d+)/.exec(location.hash);var n=m?+m[1]:1;return Math.min(Math.max(n,1),pages)}
+      function show(n,scroll){
+        var part=ps.slice((n-1)*PER,n*PER);
+        list.innerHTML=part.map(function(p){return card(p,false)}).join('');
+        initSliders(list,part,true);
+        if(pages<2){pager.innerHTML='';return}
+        var h='<button type="button" data-p="'+(n-1)+'"'+(n===1?' disabled':'')+' aria-label="이전 페이지">‹</button>';
+        for(var i=1;i<=pages;i++)h+='<button type="button" data-p="'+i+'"'+(i===n?' class="on" aria-current="page"':'')+'>'+i+'</button>';
+        h+='<button type="button" data-p="'+(n+1)+'"'+(n===pages?' disabled':'')+' aria-label="다음 페이지">›</button>';
+        pager.innerHTML=h;
+        pager.querySelectorAll('button').forEach(function(b){b.onclick=function(){var t=+b.getAttribute('data-p');
+          history.pushState(null,'',t>1?'#page-'+t:location.pathname+location.search);show(t,true)}});
+        if(scroll){var y=list.getBoundingClientRect().top+window.pageYOffset-110;window.scrollTo({top:y,behavior:'smooth'})}
+      }
+      show(pageFromHash(),false);
+      window.addEventListener('popstate',function(){show(pageFromHash(),true)});
     }
   }).catch(function(){})}
 
