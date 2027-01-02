@@ -11,6 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/youtube_feed.py
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
       - run: |
           if [ -n "$(git status --porcelain content/youtube.json)" ]; then
             git config user.name "youtube-bot"
