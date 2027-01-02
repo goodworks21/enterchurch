@@ -1,1 +1,94 @@
-{"items": []}
+{
+  "items": [
+    {
+      "id": "HsuAxFC0FUw",
+      "title": "무조건 망할 수 없는 내 인생",
+      "date": "2027-01-02",
+      "short": true
+    },
+    {
+      "id": "AI9ftQ6AecI",
+      "title": "내가! 내가! 내가! 하는 인생에서",
+      "date": "2027-01-02",
+      "short": true
+    },
+    {
+      "id": "cAs1Mk_jn6w",
+      "title": "2026 송구영신 예배 선포와 신년축복기도 (나들 목사)",
+      "date": "2027-01-01",
+      "short": false
+    },
+    {
+      "id": "BRkbsmC6hMc",
+      "title": "2026 송구영신 예배 \"커피 심부름도 훈련이다\" (마태복음 6:34 / 나들 목사)",
+      "date": "2027-01-01",
+      "short": false
+    },
+    {
+      "id": "duQBOEC-RAE",
+      "title": "지금도 나를 주목하신다",
+      "date": "2027-01-01",
+      "short": true
+    },
+    {
+      "id": "F9bnvH-gFqE",
+      "title": "하나님의 시선이 머무는 곳",
+      "date": "2026-12-31",
+      "short": true
+    },
+    {
+      "id": "soeVum402YU",
+      "title": "나는 왜 예배가 지루하지?",
+      "date": "2026-12-30",
+      "short": true
+    },
+    {
+      "id": "UlADOX5ixfw",
+      "title": "왜 나는 사랑받지 못할까?",
+      "date": "2026-12-29",
+      "short": true
+    },
+    {
+      "id": "QEvAAJVk3gg",
+      "title": "1227\"우리는 여전히 레아다\"(창세기 29:21-25/김현희 부목사)",
+      "date": "2026-12-27",
+      "short": false
+    },
+    {
+      "id": "rWzE_cMZBvg",
+      "title": "해봐야 알지",
+      "date": "2026-12-27",
+      "short": true
+    },
+    {
+      "id": "GE3jyMU6C_o",
+      "title": "비범한 사역에 동참하는 방법",
+      "date": "2026-12-26",
+      "short": true
+    },
+    {
+      "id": "KFBCXWJg5ts",
+      "title": "성탄절 세례식",
+      "date": "2026-12-26",
+      "short": true
+    },
+    {
+      "id": "E3uMd7ozUoM",
+      "title": "2026 성탄절 예배 \"그가 오신 이유\" (나들 목사)",
+      "date": "2026-12-26",
+      "short": false
+    },
+    {
+      "id": "r-NNcTEwqAA",
+      "title": "잃어도 상관없지 어차피 내거 아니니까!",
+      "date": "2026-12-26",
+      "short": true
+    },
+    {
+      "id": "7ZhIt1P0IIE",
+      "title": "풍족해도 속편하지 않다",
+      "date": "2026-12-25",
+      "short": true
+    }
+  ]
+}
