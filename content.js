@@ -85,6 +85,17 @@
     }
   }).catch(function(){})}
 
+  /* ---- 말씀: 유튜브 최신 영상(영상·쇼츠·실시간) ---- */
+  var ytF=document.getElementById('ytFrame'),ytL=document.getElementById('ytList');
+  if(ytF&&ytL){load('youtube').then(function(d){
+    var it=((d&&d.items)||[]).filter(function(x){return x.id}).slice(0,12);if(!it.length)return;
+    function play(i,auto){ytF.src='https://www.youtube.com/embed/'+encodeURIComponent(it[i].id)+'?rel=0'+(auto?'&autoplay=1':'');
+      ytL.querySelectorAll('button').forEach(function(b,k){b.classList.toggle('on',k===i)})}
+    ytL.innerHTML=it.map(function(x,i){return '<button type="button" title="'+esc(x.title)+'"><span class="ytThumb"><img src="https://i.ytimg.com/vi/'+esc(x.id)+'/mqdefault.jpg" alt="" loading="lazy">'+(x.short?'<em>쇼츠</em>':'')+'</span><b>'+esc(x.title)+'</b><small>'+esc((x.date||'').replace(/-/g,'.'))+'</small></button>'}).join('');
+    ytL.querySelectorAll('button').forEach(function(b,i){b.onclick=function(){play(i,true)}});
+    play(0,false);
+  }).catch(function(){})}
+
   var gal=document.getElementById('ministryGal');
   if(gal){load('ministry').then(function(d){
     var items=((d&&d.items)||[]).filter(function(it){return pics(it).length});
